@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CAP Vocabulary Mastery Studio | 國中教育會考英語字彙無限練習</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Inter & Noto Sans TC -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'Noto Sans TC', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    body {
+      font-family: 'Inter', 'Noto Sans TC', sans-serif;
+    }
+    @media print {
+      .no-print {
+        display: none !important;
+      }
+      .print-only {
+        display: block !important;
+      }
+      body {
+        background: #ffffff !important;
+        color: #000000 !important;
+      }
+      .question-card {
+        break-inside: avoid;
+        page-break-inside: avoid;
+        border: 1px solid #cbd5e1 !important;
+        box-shadow: none !important;
+        margin-bottom: 12px !important;
+        padding: 12px !important;
+      }
+      .explanation-box {
+        display: none !important;
+      }
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-800 min-h-screen flex flex-col">
+
+  <!-- Top Navigation Header -->
+  <header class="bg-white border-b border-slate-200 sticky top-0 z-30 shadow-sm no-print">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 py-3.5 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-xl bg-indigo-600 text-white flex items-center justify-center font-extrabold text-lg shadow-sm">
+          CAP
+        </div>
+        <div>
+          <h1 class="text-base sm:text-lg font-extrabold text-slate-900 leading-tight">
+            CAP Vocabulary Mastery Studio
+          </h1>
+          <p class="text-xs text-slate-500 font-medium">
+            國中教育會考英語字彙無限練習 (Grades 7–9 · CEFR A2–B1)
+          </p>
+        </div>
+      </div>
+
+      <!-- Navigation Tabs & Timer -->
+      <div class="flex items-center gap-2 sm:gap-3">
+        <!-- Timer Pill -->
+        <div id="timerBox" class="hidden sm:flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-slate-100 text-slate-700 text-xs font-semibold border border-slate-200">
+          <svg class="w-4 h-4 text-indigo-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+          </svg>
+          <span id="timerText">00:00</span>
+          <button onclick="toggleTimer()" id="timerToggleBtn" class="ml-1 text-indigo-600 hover:underline text-[11px]">暫停</button>
+        </div>
+
+        <!-- Mode Switcher -->
+        <button onclick="switchTab('quiz')" id="tabQuizBtn" class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold bg-indigo-600 text-white shadow-sm transition">
+          測驗練習
+        </button>
+        <button onclick="switchTab('mistakes')" id="tabMistakesBtn" class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold bg-white text-slate-700 border border-slate-200 hover:bg-slate-50 transition flex items-center gap-1.5">
+          <span>錯題本</span>
+          <span id="mistakeCountBadge" class="px-1.5 py-0.5 text-[11px] rounded-full bg-rose-100 text-rose-700 font-extrabold">0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Print Header (Visible Only When Printing) -->
+  <div class="hidden print-only max-w-4xl mx-auto px-6 pt-6 pb-4 border-b-2 border-slate-800 mb-4">
+    <div class="flex justify-between items-end">
+      <div>
+        <h1 class="text-xl font-bold text-slate-900">國中教育會考英語科 — 字彙實力模擬測驗 (20題)</h1>
+        <p class="text-xs text-slate-600 mt-1">適用程度：國中七至九年級 (CEFR A2–B1) ｜ 題型：單題字彙語意測驗</p>
+      </div>
+      <div class="text-xs text-slate-700 space-y-1 text-right">
+        <div>班級：__________ 座號：______ 姓名：______________</div>
+        <div>日期：____ 年 ____ 月 ____ 日　得分：__________</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Main Workspace -->
+  <main class="flex-1 max-w-5xl w-full mx-auto px-4 sm:px-6 py-6">
+
+    <!-- QUIZ TAB VIEW -->
+    <div id="quizView" class="space-y-6">
+
+      <!-- Control Bar -->
+      <section class="bg-white rounded-2xl border border-slate-200 p-4 sm:p-5 shadow-sm no-print">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+          <div class="space-y-1">
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-bold bg-indigo-50 text-indigo-700 border border-indigo-200">
+                20 題標準會考單題制
+              </span>
+              <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-bold bg-emerald-50 text-emerald-700 border border-emerald-200">
+                選項均分 (5A · 5B · 5C · 5D)
+              </span>
+              <span id="engineBadge" class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-slate-100 text-slate-600">
+                題庫模式：混合智慧出題
+              </span>
+            </div>
+            <p class="text-xs sm:text-sm text-slate-600">
+              每份試卷皆嚴格平衡 A/B/C/D 正解數量且絕無連續重複答案。作答完畢後點擊「交卷並查看解析」檢視雙語詳解。
+            </p>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-2.5 shrink-0">
+            <!-- Topic Selector -->
+            <select id="topicSelect" class="px-3 py-2.5 rounded-xl border border-slate-300 bg-white text-xs sm:text-sm font-semibold text-slate-700 focus:outline-none focus:ring-2 focus:ring-indigo-500">
+              <option value="all">綜合主題 (All CAP Topics)</option>
+              <option value="school">校園與學習 (School & Study)</option>
+              <option value="daily">日常生活與家庭 (Daily Life & Family)</option>
+              <option value="travel">旅遊、交通與購物 (Travel & Shopping)</option>
+              <option value="nature">環境、健康與科技 (Nature, Health & Tech)</option>
+              <option value="emotion">情緒、人際與品格 (Emotions & Social)</option>
+            </select>
+
+            <!-- Generate New Quiz Button -->
+            <button onclick="generateNewQuiz()" id="generateBtn" class="px-4 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 active:scale-[0.99] text-white text-xs sm:text-sm font-bold shadow-sm transition flex items-center gap-2">
+              <svg id="generateIcon" class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0
