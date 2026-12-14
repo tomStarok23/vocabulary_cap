@@ -3,2774 +3,831 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>CAP Vocabulary Mastery Studio | 國中教育會考英語字彙無限練習</title>
-  <!-- Tailwind CSS CDN -->
-  <script src="https://cdn.tailwindcss.com"></script>
-  <!-- Google Fonts: Inter & Noto Sans TC -->
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet" />
+  <title>CAP Vocabulary Mastery Studio · 國中教育會考英語字彙無限練習</title>
   <style>
-    /* Complete Inline CSS Fallback + Custom Enhancements so UI works even offline/slow CDN */
-    *, *::before, *::after {
-      box-sizing: border-box;
+    :root {
+      --bg: #f4f6fb;
+      --surface: #ffffff;
+      --surface-alt: #f8fafc;
+      --ink: #0f172a;
+      --muted: #475569;
+      --border: #e2e8f0;
+      --primary: #4f46e5;
+      --primary-hover: #4338ca;
+      --primary-soft: #eef2ff;
+      --ok-bg: #ecfdf5;
+      --ok-border: #10b981;
+      --ok-text: #065f46;
+      --bad-bg: #fef2f2;
+      --bad-border: #ef4444;
+      --bad-text: #991b1b;
+      --shadow: 0 8px 24px -6px rgba(15, 23, 42, 0.08);
     }
+    * { box-sizing: border-box; }
     body {
       margin: 0;
-      font-family: 'Inter', 'Noto Sans TC', -apple-system, BlinkMacSystemFont, sans-serif;
-      background-color: #f8fafc;
-      color: #1e293b;
-      line-height: 1.5;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.6;
     }
-    .eliminated-text {
-      text-decoration: line-through;
-      opacity: 0.48;
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+      padding: 12px 20px;
     }
-    /* Print Styles */
+    .topbar-inner {
+      max-width: 1020px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .brand-badge {
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      background: var(--primary);
+      color: #fff;
+      font-weight: 800;
+      font-size: 15px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      letter-spacing: 0.5px;
+      flex-shrink: 0;
+    }
+    .brand-title {
+      font-size: 18px;
+      font-weight: 800;
+      margin: 0;
+    }
+    .brand-sub {
+      font-size: 12px;
+      color: var(--muted);
+      margin: 0;
+    }
+    .nav-group {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .pill-timer {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 6px 12px;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--ink);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    button {
+      font-family: inherit;
+      cursor: pointer;
+      border: 1px solid transparent;
+      border-radius: 10px;
+      font-size: 14px;
+      font-weight: 700;
+      transition: all 0.15s ease;
+    }
+    button:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+    .btn-primary {
+      background: var(--primary);
+      color: #fff;
+      padding: 9px 16px;
+    }
+    .btn-primary:hover:not(:disabled) {
+      background: var(--primary-hover);
+    }
+    .btn-secondary {
+      background: var(--surface);
+      color: var(--ink);
+      border-color: var(--border);
+      padding: 8px 13px;
+    }
+    .btn-secondary:hover:not(:disabled) {
+      background: var(--surface-alt);
+    }
+    .btn-secondary.active {
+      background: var(--primary-soft);
+      color: var(--primary);
+      border-color: #c7d2fe;
+    }
+    .count-badge {
+      background: #fee2e2;
+      color: #b91c1c;
+      border-radius: 999px;
+      padding: 1px 7px;
+      font-size: 12px;
+      margin-left: 4px;
+    }
+    .container {
+      max-width: 1020px;
+      margin: 22px auto 60px;
+      padding: 0 18px;
+    }
+    .control-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 20px;
+      box-shadow: var(--shadow);
+      margin-bottom: 20px;
+    }
+    .meta-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+    .tag {
+      font-size: 12px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+    .tag-purple { background: var(--primary-soft); color: var(--primary); }
+    .tag-green { background: var(--ok-bg); color: var(--ok-text); }
+    .tag-slate { background: #f1f5f9; color: #334155; }
+    .control-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+    .control-desc {
+      color: var(--muted);
+      font-size: 14px;
+      max-width: 560px;
+      margin: 0;
+    }
+    .control-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+    select {
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 600;
+      padding: 9px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--ink);
+    }
+    .progress-bar-wrap {
+      background: #e2e8f0;
+      height: 8px;
+      border-radius: 999px;
+      overflow: hidden;
+      margin-top: 14px;
+    }
+    .progress-bar-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--primary);
+      transition: width 0.25s ease;
+    }
+    .progress-caption {
+      display: flex;
+      justify-content: space-between;
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 6px;
+      font-weight: 600;
+    }
+    .score-banner {
+      background: var(--surface);
+      border: 2px solid var(--primary);
+      border-radius: 16px;
+      padding: 20px;
+      margin-bottom: 20px;
+      box-shadow: var(--shadow);
+      display: none;
+    }
+    .score-banner.show { display: block; }
+    .score-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 12px;
+      margin-top: 12px;
+    }
+    .stat-box {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+      text-align: center;
+    }
+    .stat-val {
+      font-size: 22px;
+      font-weight: 800;
+      color: var(--primary);
+    }
+    .stat-lbl {
+      font-size: 12px;
+      color: var(--muted);
+      font-weight: 600;
+    }
+    .q-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 18px 20px;
+      margin-bottom: 14px;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+    }
+    .q-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+    .q-num {
+      font-weight: 800;
+      color: var(--primary);
+      font-size: 14px;
+    }
+    .q-cefr {
+      font-size: 11px;
+      font-weight: 700;
+      background: #f1f5f9;
+      color: #334155;
+      padding: 2px 8px;
+      border-radius: 6px;
+    }
+    .q-stem {
+      font-size: 16px;
+      font-weight: 600;
+      margin: 0 0 14px;
+    }
+    .opts-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 10px;
+    }
+    .opt-btn {
+      text-align: left;
+      background: var(--surface-alt);
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 13px;
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--ink);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .opt-btn:hover:not(:disabled) {
+      border-color: var(--primary);
+      background: var(--primary-soft);
+    }
+    .opt-btn.selected {
+      border-color: var(--primary);
+      background: var(--primary-soft);
+      color: var(--primary);
+    }
+    .opt-btn.correct-ans {
+      border-color: var(--ok-border);
+      background: var(--ok-bg);
+      color: var(--ok-text);
+    }
+    .opt-btn.wrong-ans {
+      border-color: var(--bad-border);
+      background: var(--bad-bg);
+      color: var(--bad-text);
+    }
+    .opt-letter {
+      width: 24px;
+      height: 24px;
+      border-radius: 6px;
+      background: #e2e8f0;
+      color: var(--ink);
+      font-size: 12px;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .opt-btn.selected .opt-letter {
+      background: var(--primary);
+      color: #fff;
+    }
+    .opt-btn.correct-ans .opt-letter {
+      background: var(--ok-border);
+      color: #fff;
+    }
+    .opt-btn.wrong-ans .opt-letter {
+      background: var(--bad-border);
+      color: #fff;
+    }
+    .exp-box {
+      margin-top: 14px;
+      padding: 14px 16px;
+      border-radius: 12px;
+      background: #f8fafc;
+      border-left: 4px solid var(--primary);
+      font-size: 14px;
+    }
+    .exp-line { margin: 4px 0; }
+    .vocab-pill {
+      display: inline-block;
+      background: #eef2ff;
+      color: #3730a3;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 6px;
+      margin-right: 6px;
+    }
+    .submit-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px 20px;
+      margin-top: 18px;
+    }
+    .notebook-view {
+      display: none;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 22px;
+      box-shadow: var(--shadow);
+    }
+    .notebook-view.show { display: block; }
     @media print {
-      .no-print {
-        display: none !important;
-      }
-      .print-only {
-        display: block !important;
-      }
-      body {
-        background: #ffffff !important;
-        color: #0f172a !important;
-      }
-      .question-card {
-        break-inside: avoid;
-        page-break-inside: avoid;
-        border: 1px solid #cbd5e1 !important;
-        box-shadow: none !important;
-        margin-bottom: 12px !important;
-        padding: 12px !important;
-      }
-      .print-hide-explanations .explanation-drawer {
-        display: none !important;
-      }
+      .topbar, .control-actions, .submit-bar, .btn-secondary { display: none !important; }
+      body { background: #fff; }
+      .q-card, .control-card { box-shadow: none; break-inside: avoid; }
     }
   </style>
 </head>
-<body class="bg-slate-50 text-slate-800 min-h-screen flex flex-col">
-
-  <!-- Top Navigation Header -->
-  <header class="bg-white border-b border-slate-200 sticky top-0 z-30 shadow-xs no-print">
-    <div class="max-w-5xl mx-auto px-4 sm:px-6 py-3.5 flex flex-wrap items-center justify-between gap-3">
-      <!-- Brand -->
-      <div class="flex items-center gap-3">
-        <div class="w-10 h-10 rounded-xl bg-indigo-600 text-white flex items-center justify-center font-extrabold text-base shadow-xs shrink-0">
-          CAP
-        </div>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <div class="brand-badge">CAP</div>
         <div>
-          <h1 class="text-base sm:text-lg font-extrabold text-slate-900 leading-tight">
-            CAP Vocabulary Mastery Studio
-          </h1>
-          <p class="text-xs text-slate-500 font-medium">
-            國中教育會考英語字彙無限練習 (Grades 7–9 · CEFR A2–B1)
-          </p>
+          <h1 class="brand-title">CAP Vocabulary Mastery Studio</h1>
+          <p class="brand-sub">國中教育會考英語字彙無限練習 (Grades 7–9 · CEFR A2–B1)</p>
         </div>
       </div>
-
-      <!-- Header Controls -->
-      <div class="flex flex-wrap items-center gap-2">
-        <!-- Timer Pill -->
-        <div class="flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-slate-100 text-slate-700 text-xs font-semibold border border-slate-200">
-          <svg class="w-4 h-4 text-indigo-600 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-            <circle cx="12" cy="12" r="9"></circle>
-            <polyline points="12 7 12 12 15 15"></polyline>
-          </svg>
-          <span id="timerText" class="font-mono font-bold">00:00</span>
-          <button type="button" id="timerToggleBtn" class="ml-1 text-indigo-600 hover:underline text-[11px] font-bold">暫停</button>
-        </div>
-
-        <!-- Optional AI Key Button -->
-        <button type="button" id="openAiModalBtn" class="px-3 py-2 rounded-xl text-xs font-bold bg-slate-100 hover:bg-slate-200 text-slate-700 border border-slate-200 transition flex items-center gap-1">
-          <span>⚙️ AI Key (選填)</span>
-          <span id="aiStatusDot" class="w-2 h-2 rounded-full bg-slate-400"></span>
-        </button>
-
-        <!-- Tab Switcher -->
-        <button type="button" id="tabQuizBtn" class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold bg-indigo-600 text-white shadow-xs transition">
-          測驗練習
-        </button>
-        <button type="button" id="tabMistakesBtn" class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold bg-white text-slate-700 border border-slate-200 hover:bg-slate-50 transition flex items-center gap-1.5">
-          <span>錯題本</span>
-          <span id="mistakeCountBadge" class="px-1.5 py-0.5 text-[11px] rounded-full bg-rose-100 text-rose-700 font-extrabold">0</span>
+      <div class="nav-group">
+        <div class="pill-timer" id="timerBadge">⏱ 00:00</div>
+        <button class="btn-secondary active" id="quizModeBtn" onclick="switchView('quiz')">測驗練習</button>
+        <button class="btn-secondary" id="notebookModeBtn" onclick="switchView('notebook')">
+          錯題本 <span class="count-badge" id="mistakeCount">0</span>
         </button>
       </div>
     </div>
   </header>
 
-  <!-- Print Header (Visible Only When Printing) -->
-  <div class="hidden print-only max-w-4xl mx-auto px-6 pt-6 pb-4 border-b-2 border-slate-800 mb-4">
-    <div class="flex justify-between items-end">
-      <div>
-        <h1 class="text-xl font-bold text-slate-900">國中教育會考英語科 — 字彙實力模擬測驗 (20題)</h1>
-        <p class="text-xs text-slate-600 mt-1">適用程度：國中七至九年級 (CEFR A2–B1) ｜ 題型：單題字彙語意測驗</p>
+  <main class="container">
+    <section class="control-card">
+      <div class="meta-tags">
+        <span class="tag tag-purple">20 題標準會考單題制</span>
+        <span class="tag tag-green">選項均分 (5A · 5B · 5C · 5D)</span>
+        <span class="tag tag-slate">無連續重複答案 · 雙語詳解</span>
       </div>
-      <div class="text-xs text-slate-700 space-y-1 text-right">
-        <div>班級：__________ 座號：______ 姓名：______________</div>
-        <div>日期：____ 年 ____ 月 ____ 日　得分：__________</div>
+      <div class="control-row">
+        <p class="control-desc">
+          每份試卷皆嚴格平衡 A/B/C/D 正解數量（各 5 題）且絕無連續重複答案。作答完畢後點擊「交卷並查看解析」檢視中英句意與詳解。
+        </p>
+        <div class="control-actions">
+          <select id="topicSelect" aria-label="選擇主題">
+            <option value="all">綜合主題 (All CAP Topics)</option>
+            <option value="daily">日常生活與作息 (Daily Life)</option>
+            <option value="school">校園與學習 (School &amp; Learning)</option>
+            <option value="nature">環境與自然 (Environment &amp; Nature)</option>
+            <option value="health">健康與情緒 (Health &amp; Feelings)</option>
+            <option value="society">社會與人際互動 (Society &amp; Communication)</option>
+          </select>
+          <button class="btn-primary" id="generateBtn" onclick="generateNewQuiz()">產生新試卷</button>
+          <button class="btn-secondary" onclick="window.print()">列印試卷</button>
+        </div>
       </div>
-    </div>
-  </div>
-
-  <!-- Main Workspace -->
-  <main class="flex-1 max-w-5xl w-full mx-auto px-4 sm:px-6 py-6">
-
-    <!-- QUIZ VIEW -->
-    <div id="quizView" class="space-y-5">
-
-      <!-- Control Bar -->
-      <section class="bg-white rounded-2xl border border-slate-200 p-4 sm:p-5 shadow-xs no-print">
-        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
-          <div class="space-y-1.5">
-            <div class="flex flex-wrap items-center gap-2">
-              <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-bold bg-indigo-50 text-indigo-700 border border-indigo-200">
-                20 題標準會考單題制
-              </span>
-              <span id="balanceBadge" class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-bold bg-emerald-50 text-emerald-700 border border-emerald-200">
-                選項均分 (5A · 5B · 5C · 5D)
-              </span>
-              <span id="engineBadge" class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-slate-100 text-slate-600">
-                極速離線題庫 (120題精選)
-              </span>
-            </div>
-            <p class="text-xs sm:text-sm text-slate-600">
-              每份試卷皆嚴格平衡 A/B/C/D 正解數量且絕無連續重複答案。支援鍵盤 <kbd class="px-1.5 py-0.5 bg-slate-100 border border-slate-300 rounded text-[11px] font-mono">1–4</kbd> 或 <kbd class="px-1.5 py-0.5 bg-slate-100 border border-slate-300 rounded text-[11px] font-mono">A–D</kbd> 快速作答。
-            </p>
-          </div>
-
-          <div class="flex flex-wrap items-center gap-2.5 shrink-0">
-            <!-- Topic Selector -->
-            <select id="topicSelect" aria-label="選擇主題" class="px-3 py-2.5 rounded-xl border border-slate-300 bg-white text-xs sm:text-sm font-semibold text-slate-700 focus:outline-none focus:ring-2 focus:ring-indigo-500">
-              <option value="all">綜合主題 (All CAP Topics)</option>
-              <option value="daily">日常生活與家庭 (Daily Life & Family)</option>
-              <option value="school">學校、學習與科技 (School, Learning & Tech)</option>
-              <option value="health">健康、飲食與自然 (Health, Food & Nature)</option>
-              <option value="travel">旅遊、文化與社會 (Travel, Culture & Society)</option>
-            </select>
-
-            <!-- Generate New Quiz Button (Always Visible Text + Icon) -->
-            <button type="button" id="generateBtn" class="px-4 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 active:scale-[0.99] text-white text-xs sm:text-sm font-bold shadow-xs transition inline-flex items-center gap-2">
-              <svg id="generateIcon" class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h5M20 20v-5h-5M5.64 18.36A9 9 0 0020.49 15M18.36 5.64A9 9 0 003.51 9" />
-              </svg>
-              <span id="generateBtnText">產生新試卷</span>
-            </button>
-
-            <!-- Print Button -->
-            <button type="button" id="printBtn" class="px-3.5 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 border border-slate-200 text-xs sm:text-sm font-bold transition inline-flex items-center gap-1.5">
-              <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                <polyline points="6 9 6 2 18 2 18 9"></polyline>
-                <path d="M6 18H4a2 2 0 01-2-2v-5a2 2 0 012-2h16a2 2 0 012 2v5a2 2 0 01-2 2h-2"></path>
-                <rect x="6" y="14" width="12" height="8"></rect>
-              </svg>
-              <span>列印試卷</span>
-            </button>
-          </div>
-        </div>
-
-        <!-- Progress Strip -->
-        <div class="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between gap-4">
-          <div class="flex-1 bg-slate-200 h-2 rounded-full overflow-hidden">
-            <div id="progressBar" class="bg-indigo-600 h-2 rounded-full transition-all duration-300" style="width: 0%"></div>
-          </div>
-          <div class="text-xs font-bold text-slate-600 shrink-0">
-            作答進度：<span id="progressText" class="text-indigo-700">0 / 20</span>
-          </div>
-        </div>
-      </section>
-
-      <!-- Toast Message Banner -->
-      <div id="toastBanner" class="hidden px-4 py-3 rounded-xl text-xs sm:text-sm font-semibold border flex items-center justify-between no-print"></div>
-
-      <!-- Result Score Summary Card (Shown After Submission) -->
-      <section id="resultSummary" class="hidden bg-white rounded-2xl border-2 border-indigo-200 p-5 sm:p-6 shadow-md no-print">
-        <div class="flex flex-col md:flex-row md:items-center justify-between gap-5">
-          <div>
-            <span class="inline-block px-3 py-1 rounded-full text-xs font-extrabold bg-indigo-50 text-indigo-700 uppercase tracking-wider">
-              會考字彙成績報告 CAP Score Report
-            </span>
-            <div class="flex flex-wrap items-baseline gap-3 mt-2.5">
-              <div class="text-3xl sm:text-4xl font-black text-slate-900">
-                <span id="scoreValue">0</span>
-                <span class="text-lg sm:text-xl font-bold text-slate-400">/ <span id="scoreTotal">20</span> 題</span>
-              </div>
-              <span id="capBandBadge" class="px-3.5 py-1 rounded-xl text-sm font-extrabold border bg-emerald-100 text-emerald-800 border-emerald-300">
-                精熟 A++
-              </span>
-            </div>
-            <p id="scoreFeedback" class="text-xs sm:text-sm text-slate-600 mt-2"></p>
-          </div>
-
-          <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 text-center">
-            <div class="bg-slate-50 border border-slate-200 rounded-xl px-3 py-2">
-              <div class="text-[11px] font-bold text-slate-500">答對率</div>
-              <div id="statAccuracy" class="text-base sm:text-lg font-extrabold text-indigo-700">0%</div>
-            </div>
-            <div class="bg-slate-50 border border-slate-200 rounded-xl px-3 py-2">
-              <div class="text-[11px] font-bold text-slate-500">作答時間</div>
-              <div id="statTime" class="text-base sm:text-lg font-extrabold text-slate-800">00:00</div>
-            </div>
-            <div class="bg-slate-50 border border-slate-200 rounded-xl px-3 py-2">
-              <div class="text-[11px] font-bold text-slate-500">答案分布</div>
-              <div id="statDist" class="text-xs font-extrabold text-emerald-700 mt-1">5A·5B·5C·5D</div>
-            </div>
-            <div class="bg-slate-50 border border-slate-200 rounded-xl px-3 py-2">
-              <div class="text-[11px] font-bold text-slate-500">新增錯題</div>
-              <div id="statMissed" class="text-base sm:text-lg font-extrabold text-rose-600">0</div>
-            </div>
-          </div>
-        </div>
-
-        <div class="flex flex-wrap items-center gap-2.5 mt-4 pt-4 border-t border-slate-100">
-          <button type="button" id="filterAllBtn" class="px-3.5 py-1.5 rounded-lg text-xs font-bold bg-indigo-600 text-white">
-            顯示全部題目
-          </button>
-          <button type="button" id="filterWrongBtn" class="px-3.5 py-1.5 rounded-lg text-xs font-bold bg-rose-50 text-rose-700 border border-rose-200 hover:bg-rose-100">
-            僅看答錯題目
-          </button>
-          <button type="button" id="nextTestBtn" class="ml-auto px-4 py-1.5 rounded-lg text-xs font-bold bg-amber-400 hover:bg-amber-500 text-slate-900">
-            再練一回全新試卷 →
-          </button>
-        </div>
-      </section>
-
-      <!-- Questions Container -->
-      <div id="questionsContainer" class="space-y-4"></div>
-
-      <!-- Bottom Submit Bar -->
-      <div id="submitBar" class="bg-white rounded-2xl border border-slate-200 p-5 shadow-xs flex flex-col sm:flex-row items-center justify-between gap-4 no-print">
-        <div class="text-xs sm:text-sm text-slate-600">
-          完成作答後，點擊右側按鈕即可批改並查看每題的<strong>句子中譯與雙語詳解</strong>。
-        </div>
-        <button type="button" id="submitBtn" class="w-full sm:w-auto px-7 py-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-sm sm:text-base shadow-sm transition">
-          交卷並查看解析 (Submit &amp; View Bilingual Explanations)
-        </button>
+      <div class="progress-bar-wrap">
+        <div class="progress-bar-fill" id="progressFill"></div>
       </div>
-    </div>
+      <div class="progress-caption">
+        <span id="progressText">已作答：0 / 20 題</span>
+        <span id="setInfoText">試卷編號 #1</span>
+      </div>
+    </section>
 
-    <!-- MISTAKE NOTEBOOK VIEW -->
-    <div id="mistakesView" class="hidden space-y-5 no-print">
-      <section class="bg-white rounded-2xl border border-slate-200 p-5 shadow-xs flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+    <section class="score-banner" id="scoreBanner">
+      <h2 style="margin:0 0 6px;font-size:20px;">測驗結果與會考等級評估 (Quiz Score &amp; CAP Level)</h2>
+      <p style="margin:0;color:var(--muted);font-size:14px;" id="scoreSummary"></p>
+      <div class="score-grid">
+        <div class="stat-box">
+          <div class="stat-val" id="statScore">0 / 20</div>
+          <div class="stat-lbl">答對題數 (Correct)</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-val" id="statAccuracy">0%</div>
+          <div class="stat-lbl">正確率 (Accuracy)</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-val" id="statGrade">精熟級 A</div>
+          <div class="stat-lbl">會考字彙表現指標</div>
+        </div>
+      </div>
+    </section>
+
+    <section id="quizSection">
+      <div id="questionsContainer"></div>
+      <div class="submit-bar">
+        <span id="submitHint" style="font-size:14px;color:var(--muted);font-weight:600;">
+          完成 20 題後即可交卷查看中英詳解
+        </span>
+        <div style="display:flex;gap:10px;flex-wrap:wrap;">
+          <button class="btn-secondary" onclick="clearSelections()">清除作答</button>
+          <button class="btn-primary" id="submitBtn" onclick="submitQuiz()">交卷並查看解析</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="notebook-view" id="notebookSection">
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:14px;">
         <div>
-          <h2 class="text-lg font-extrabold text-slate-900">錯題複習本 (Mistake Notebook)</h2>
-          <p class="text-xs sm:text-sm text-slate-600 mt-0.5">
-            系統自動收錄您曾答錯的會考核心單字。您可以隨時啟動「錯題重練」或複習雙語解析。
-          </p>
+          <h2 style="margin:0;font-size:20px;">我的會考字彙錯題本 (Mistake Notebook)</h2>
+          <p style="margin:4px 0 0;font-size:13px;color:var(--muted);">自動收錄作答錯誤的單字與雙語解析，方便考前重點複習。</p>
         </div>
-        <div class="flex flex-wrap items-center gap-2">
-          <button type="button" id="practiceMistakesBtn" class="px-4 py-2.5 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs sm:text-sm font-bold shadow-xs transition">
-            錯題重練 (Practice Mistakes)
-          </button>
-          <button type="button" id="clearMistakesBtn" class="px-3.5 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs sm:text-sm font-bold transition">
-            清空錯題本
-          </button>
-        </div>
-      </section>
-
-      <div id="mistakeCardsList" class="space-y-4"></div>
-    </div>
+        <button class="btn-secondary" onclick="clearNotebook()">清空錯題本</button>
+      </div>
+      <div id="notebookList"></div>
+    </section>
   </main>
 
-  <!-- Optional Gemini AI Key Modal -->
-  <div id="aiModal" class="hidden fixed inset-0 z-50 bg-slate-900/60 flex items-center justify-center p-4 no-print">
-    <div class="bg-white rounded-2xl shadow-2xl max-w-md w-full p-6 border border-slate-200 space-y-4">
-      <div class="flex items-center justify-between">
-        <h3 class="text-base font-extrabold text-slate-900">⚙️ 選填 Gemini API Key (AI 無限出題擴充)</h3>
-        <button type="button" id="closeAiModalBtn" class="text-slate-400 hover:text-slate-700 text-2xl leading-none">&times;</button>
-      </div>
-      <p class="text-xs text-slate-600 leading-relaxed">
-        本系統內建 <strong>120 題精選會考題庫</strong>，無需任何金鑰即可在 GitHub Pages 離線秒開使用。若教師希望額外透過 Google Gemini AI 即時生成全新題目，可在此貼上 API Key（僅儲存於您的瀏覽器本機）。
-      </p>
-      <div>
-        <label for="aiKeyInput" class="block text-xs font-bold text-slate-700 mb-1">Google Gemini API Key</label>
-        <input type="password" id="aiKeyInput" placeholder="AIzaSy..." class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500" />
-      </div>
-      <div class="flex items-center justify-between gap-2 pt-2">
-        <button type="button" id="removeAiKeyBtn" class="text-xs font-bold text-rose-600 hover:underline">清除金鑰 (僅用離線題庫)</button>
-        <div class="flex gap-2">
-          <button type="button" id="cancelAiModalBtn" class="px-3.5 py-2 rounded-xl bg-slate-100 text-slate-700 text-xs font-bold">取消</button>
-          <button type="button" id="saveAiKeyBtn" class="px-4 py-2 rounded-xl bg-indigo-600 text-white text-xs font-bold">儲存設定</button>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <!-- Footer -->
-  <footer class="bg-white border-t border-slate-200 py-4 text-center text-xs text-slate-500 no-print mt-10">
-    CAP Vocabulary Mastery Studio · 專為台灣國中教育會考（A2–B1）設計之雙語英語字彙練習系統
-  </footer>
-
   <script>
-    // =========================================================================
-    // 1. MASSIVE 120-ITEM AUTHENTIC CAP VOCABULARY BANK (CEFR A2-B1)
-    //    Topics: daily (30), school (30), health (30), travel (30)
-    // =========================================================================
-    const VOCAB_BANK = [
-      // ==================== TOPIC: DAILY LIFE & FAMILY (30) ====================
-      {
-        id: "d01", topic: "daily", topicLabel: "日常生活與家庭",
-        sentence: "Mom asked me to _________ the garbage out before the garbage truck arrives at eight o'clock.",
-        translation: "媽媽要我在八點垃圾車到達之前把垃圾拿出去倒。",
-        correct: "take",
-        options: [
-          { word: "take", pos: "v.", zh: "拿；帶（take out 拿出）" },
-          { word: "make", pos: "v.", zh: "製造" },
-          { word: "give", pos: "v.", zh: "給予" },
-          { word: "keep", pos: "v.", zh: "保持" }
-        ],
-        enExp: "'Take out the garbage' is a high-frequency daily collocation meaning to carry trash outside for collection.",
-        zhExp: "「take the garbage out」意為「倒垃圾」，為日常生活高頻片語；make（製造）、give（給予）、keep（保持）皆不搭配垃圾。"
-      },
-      {
-        id: "d02", topic: "daily", topicLabel: "日常生活與家庭",
-        sentence: "It is a good _________ to wash your hands with soap before eating any meal.",
-        translation: "飯前用肥皂洗手是一個好習慣。",
-        correct: "habit",
-        options: [
-          { word: "habit", pos: "n.", zh: "習慣" },
-          { word: "hobby", pos: "n.", zh: "嗜好（休閒興趣）" },
-          { word: "holiday", pos: "n.", zh: "假日" },
-          { word: "hospital", pos: "n.", zh: "醫院" }
-        ],
-        enExp: "A 'habit' is a regular daily behavior (such as washing hands), whereas a 'hobby' is a leisure activity done for fun.",
-        zhExp: "「habit」指日常行為「習慣」（如洗手），而「hobby」指休閒「嗜好」（如集郵、彈琴），兩者是會考高頻區辨字彙。"
-      },
-      {
-        id: "d03", topic: "daily", topicLabel: "日常生活與家庭",
-        sentence: "Susan couldn't open her front door because she had _________ her keys inside the house.",
-        translation: "Susan 打不開前門，因為她把鑰匙遺忘在屋子裡了。",
-        correct: "left",
-        options: [
-          { word: "left", pos: "v.", zh: "遺留（leave 的過去分詞）" },
-          { word: "forgot", pos: "v.", zh: "忘記（後不可接地點）" },
-          { word: "sent", pos: "v.", zh: "寄送" },
-          { word: "held", pos: "v.", zh: "握住" }
-        ],
-        enExp: "Use 'leave + object + place' ('left her keys inside the house'). 'Forgot' cannot be followed by a location.",
-        zhExp: "表示「把某物遺忘在某地」必須用「leave + 物品 + 地點」（left her keys inside the house），forget 後面不可加地點。"
-      },
-      {
-        id: "d04", topic: "daily", topicLabel: "日常生活與家庭",
-        sentence: "Mr. Lin took the _________ to the twelfth floor because his knees hurt after jogging.",
-        translation: "林先生搭電梯上十二樓，因為他慢跑後膝蓋很痛。",
-        correct: "elevator",
-        options: [
-          { word: "elevator", pos: "n.", zh: "電梯" },
-          { word: "sidewalk", pos: "n.", zh: "人行道" },
-          { word: "balcony", pos: "n.", zh: "陽台" },
-          { word: "blanket", pos: "n.", zh: "毛毯" }
-        ],
-        enExp: "An 'elevator' carries people up and down between floors in a building.",
-        zhExp: "因為膝蓋痛不想爬樓梯到十二樓，所以搭乘「電梯（elevator）」。"
-      },
-      {
-        id: "d05", topic: "daily", topicLabel: "日常生活與家庭",
-        sentence: "The living room is too dark; could you please turn on the _________?",
-        translation: "客廳太暗了；你可以把燈打開嗎？",
-        correct: "light",
-        options: [
-          { word: "light", pos: "n.", zh: "電燈；光線" },
-          { word: "oven", pos: "n.", zh: "烤箱" },
-          { word: "radio", pos: "n.", zh: "收音機" },
-          { word: "mirror", pos: "n.", zh: "鏡子" }
-        ],
-        enExp: "When a room is 'too dark,' turning on the 'light' brightens it.",
-        zhExp: "因為客廳「太暗了（too dark）」，所以需要打開「電燈（light）」。"
-      },
-      {
-        id: "d06", topic: "daily", topicLabel: "日常生活與家庭",
-        sentence: "After walking in the heavy rain for half an hour, Jack's shoes and socks were completely _________.",
-        translation: "在大雨中走了半小時後，Jack 的鞋子和襪子全都濕透了。",
-        correct: "wet",
-        options: [
-          { word: "wet", pos: "adj.", zh: "濕的" },
-          { word: "dry", pos: "adj.", zh: "乾的" },
-          { word: "loud", pos: "adj.", zh: "大聲的" },
-          { word: "sweet", pos: "adj.", zh: "甜的" }
-        ],
-        enExp: "Walking in the rain makes clothes and shoes 'wet,' the opposite of 'dry.'",
-        zhExp: "在大雨中走路會讓鞋襪變「濕（wet）」，與 dry（乾的）語意相反。"
-      },
-      {
-        id: "d07", topic: "daily", topicLabel: "日常生活與家庭",
-        sentence: "My little brother is afraid of the _________, so he always sleeps with a small night lamp on.",
-        translation: "我弟弟怕黑，所以他睡覺時總是開著一盞小夜燈。",
-        correct: "dark",
-        options: [
-          { word: "dark", pos: "n.", zh: "黑暗" },
-          { word: "wind", pos: "n.", zh: "風" },
-          { word: "heat", pos: "n.", zh: "熱氣" },
-          { word: "smoke", pos: "n.", zh: "煙霧" }
-        ],
-        enExp: "'Afraid of the dark' explains why he needs a night lamp while sleeping.",
-        zhExp: "需要開小夜燈睡覺的原因是「怕黑（afraid of the dark）」。"
-      },
-      {
-        id: "d08", topic: "daily", topicLabel: "日常生活與家庭",
-        sentence: "Please speak a little _________; my grandmother cannot hear you very well.",
-        translation: "請說大聲一點；我奶奶聽不太清楚你說的話。",
-        correct: "louder",
-        options: [
-          { word: "louder", pos: "adv.", zh: "更大聲地" },
-          { word: "faster", pos: "adv.", zh: "更快地" },
-          { word: "earlier", pos: "adv.", zh: "更早地" },
-          { word: "lower", pos: "adv.", zh: "更低聲地" }
-        ],
-        enExp: "When someone has trouble hearing, speaking 'louder' helps them understand.",
-        zhExp: "因為奶奶聽不清楚，所以要請對方說「更大聲一點（louder）」。"
-      },
-      {
-        id: "d09", topic: "daily", topicLabel: "日常生活與家庭",
-        sentence: "My grandfather reads the morning _________ with a cup of hot tea every day after breakfast.",
-        translation: "我爺爺每天吃完早餐後都會配著一杯熱茶看早報。",
-        correct: "newspaper",
-        options: [
-          { word: "newspaper", pos: "n.", zh: "報紙" },
-          { word: "sandwich", pos: "n.", zh: "三明治" },
-          { word: "backpack", pos: "n.", zh: "背包" },
-          { word: "umbrella", pos: "n.", zh: "雨傘" }
-        ],
-        enExp: "A 'newspaper' is printed daily with news articles and is commonly read in the morning.",
-        zhExp: "搭配動詞「reads（閱讀）」及時間「morning」，最適合的受詞是「newspaper（報紙）」。"
-      },
-      {
-        id: "d10", topic: "daily", topicLabel: "日常生活與家庭",
-        sentence: "We need to _________ the living room before Grandma comes to stay with us this weekend.",
-        translation: "在奶奶這週末來和我們同住之前，我們需要整理打掃客廳。",
-        correct: "tidy",
-        options: [
-          { word: "tidy", pos: "v.", zh: "整理；打掃" },
-          { word: "break", pos: "v.", zh: "打破" },
-          { word: "chase", pos: "v.", zh: "追逐" },
-          { word: "enter", pos: "v.", zh: "進入" }
-        ],
-        enExp: "'Tidy' means to clean and put a room in order before guests arrive.",
-        zhExp: "「tidy（整理；收拾乾淨）」符合長輩來訪前打掃客廳的家庭語意。"
-      },
-      {
-        id: "d11", topic: "daily", topicLabel: "日常生活與家庭",
-        sentence: "Don't forget to bring a warm _________ with you; the weather report says it will get cold tonight.",
-        translation: "別忘了帶件保暖的外套；氣象報告說今晚會變冷。",
-        correct: "jacket",
-        options: [
-          { word: "jacket", pos: "n.", zh: "夾克；外套" },
-          { word: "wallet", pos: "n.", zh: "皮夾" },
-          { word: "ticket", pos: "n.", zh: "票券" },
-          { word: "drawer", pos: "n.", zh: "抽屜" }
-        ],
-        enExp: "A 'jacket' is worn to keep warm when the temperature drops.",
-        zhExp: "天氣變冷時需要穿著保暖的「外套（jacket）」。"
-      },
-      {
-        id: "d12", topic: "daily", topicLabel: "日常生活與家庭",
-        sentence: "Every Sunday morning, our whole family goes to the park to get some fresh _________ and exercise.",
-        translation: "每個星期天早上，我們全家都會去公園呼吸新鮮空氣和運動。",
-        correct: "air",
-        options: [
-          { word: "air", pos: "n.", zh: "空氣" },
-          { word: "oil", pos: "n.", zh: "油" },
-          { word: "ice", pos: "n.", zh: "冰" },
-          { word: "ink", pos: "n.", zh: "墨水" }
-        ],
-        enExp: "'Fresh air' refers to clean outdoor air in a park.",
-        zhExp: "「fresh air」意為「新鮮空氣」，符合去公園運動的描述。"
-      },
-      {
-        id: "d13", topic: "daily", topicLabel: "日常生活與家庭",
-        sentence: "Thank you for helping me carry these heavy boxes; it is very _________ of you.",
-        translation: "謝謝你幫我搬這些重箱子；你真是太體貼友善了。",
-        correct: "kind",
-        options: [
-          { word: "kind", pos: "adj.", zh: "友善的；體貼的" },
-          { word: "strict", pos: "adj.", zh: "嚴格的" },
-          { word: "shy", pos: "adj.", zh: "害羞的" },
-          { word: "lazy", pos: "adj.", zh: "懶惰的" }
-        ],
-        enExp: "'It is kind of you' is a common polite expression thanking someone for their help.",
-        zhExp: "「It is kind of you」用來讚美並感謝他人熱心助人的「友善體貼（kind）」。"
-      },
-      {
-        id: "d14", topic: "daily", topicLabel: "日常生活與家庭",
-        sentence: "My cousin is coming to _________ us in Taipei during the Lunar New Year holiday.",
-        translation: "我表哥農曆新年假期要來台北拜訪我們。",
-        correct: "visit",
-        options: [
-          { word: "visit", pos: "v.", zh: "拜訪；探望" },
-          { word: "order", pos: "v.", zh: "點餐" },
-          { word: "cross", pos: "v.", zh: "穿越" },
-          { word: "knock", pos: "v.", zh: "敲" }
-        ],
-        enExp: "'Visit' means going to see relatives or friends at their home.",
-        zhExp: "「visit + 人」表示「拜訪某人」，符合親戚過年來訪的語境。"
-      },
-      {
-        id: "d15", topic: "daily", topicLabel: "日常生活與家庭",
-        sentence: "Jason is an _________ boy; when he broke the vase, he told his parents right away.",
-        translation: "Jason 是個誠實的男孩；當他打破花瓶時，他立刻告訴了父母。",
-        correct: "honest",
-        options: [
-          { word: "honest", pos: "adj.", zh: "誠實的" },
-          { word: "angry", pos: "adj.", zh: "生氣的" },
-          { word: "lonely", pos: "adj.", zh: "孤單的" },
-          { word: "careless", pos: "adj.", zh: "粗心的" }
-        ],
-        enExp: "Admitting a mistake immediately shows that someone is 'honest.'",
-        zhExp: "打破花瓶後立刻主動向父母承認，展現出「誠實（honest）」的品格。"
-      },
-      {
-        id: "d16", topic: "daily", topicLabel: "日常生活與家庭",
-        sentence: "Please _________ the front door carefully when you leave so our dog won't run out.",
-        translation: "你出門時請小心關好前門，這樣我們的狗才不會跑出去。",
-        correct: "shut",
-        options: [
-          { word: "shut", pos: "v.", zh: "關上" },
-          { word: "open", pos: "v.", zh: "打開" },
-          { word: "paint", pos: "v.", zh: "油漆" },
-          { word: "build", pos: "v.", zh: "建造" }
-        ],
-        enExp: "'Shut' means to close tightly so the pet stays safely inside.",
-        zhExp: "為了不讓狗跑出門，離開時必須把門「關上（shut）」。"
-      },
-      {
-        id: "d17", topic: "daily", topicLabel: "日常生活與家庭",
-        sentence: "Dad promised to take us to the zoo this Saturday if the _________ is sunny and warm.",
-        translation: "爸爸答應這週六如果天氣晴朗溫暖，就帶我們去動物園。",
-        correct: "weather",
-        options: [
-          { word: "weather", pos: "n.", zh: "天氣" },
-          { word: "traffic", pos: "n.", zh: "交通" },
-          { word: "subject", pos: "n.", zh: "科目" },
-          { word: "history", pos: "n.", zh: "歷史" }
-        ],
-        enExp: "Adjectives like 'sunny and warm' describe the 'weather.'",
-        zhExp: "後方形容詞「sunny and warm（晴朗溫暖的）」是用來描述「天氣（weather）」。"
-      },
-      {
-        id: "d18", topic: "daily", topicLabel: "日常生活與家庭",
-        sentence: "I usually wake up at 6:30 a.m. when my _________ clock rings.",
-        translation: "我通常在早上六點半鬧鐘響的時候醒來。",
-        correct: "alarm",
-        options: [
-          { word: "alarm", pos: "n.", zh: "鬧鐘（alarm clock）" },
-          { word: "table", pos: "n.", zh: "桌子" },
-          { word: "floor", pos: "n.", zh: "地板" },
-          { word: "towel", pos: "n.", zh: "毛巾" }
-        ],
-        enExp: "An 'alarm clock' rings at a set time to wake people up.",
-        zhExp: "「alarm clock」意為「鬧鐘」，符合早上六點半響起叫人起床的描述。"
-      },
-      {
-        id: "d19", topic: "daily", topicLabel: "日常生活與家庭",
-        sentence: "Ben wants to buy a new bicycle, so he _________ half of his pocket money every week.",
-        translation: "Ben 想買一輛新腳踏車，所以他每週存下一半的零用錢。",
-        correct: "saves",
-        options: [
-          { word: "saves", pos: "v.", zh: "儲存；節省" },
-          { word: "wastes", pos: "v.", zh: "浪費" },
-          { word: "loses", pos: "v.", zh: "遺失" },
-          { word: "throws", pos: "v.", zh: "丟棄" }
-        ],
-        enExp: "'Saves' means keeping money over time to afford something in the future.",
-        zhExp: "為了買新腳踏車而把零用錢留起來，應選「saves（存錢）」。"
-      },
-      {
-        id: "d20", topic: "daily", topicLabel: "日常生活與家庭",
-        sentence: "Because both of my parents work late on weekdays, I often help _________ dinner for my sister.",
-        translation: "因為我爸媽平日都要工作到很晚，所以我經常幫忙為妹妹準備晚餐。",
-        correct: "prepare",
-        options: [
-          { word: "prepare", pos: "v.", zh: "準備" },
-          { word: "climb", pos: "v.", zh: "攀爬" },
-          { word: "invite", pos: "v.", zh: "邀請" },
-          { word: "collect", pos: "v.", zh: "收集" }
-        ],
-        enExp: "'Prepare dinner' means to cook or get an evening meal ready.",
-        zhExp: "「prepare dinner」意為「準備晚餐」，符合父母晚歸時幫忙料理三餐的情境。"
-      },
-      {
-        id: "d21", topic: "daily", topicLabel: "日常生活與家庭",
-        sentence: "Lisa and Jenny have been best friends since elementary school; they _________ almost everything with each other.",
-        translation: "Lisa 和 Jenny 從小學起就是最好的朋友；她們幾乎彼此分享所有的事情。",
-        correct: "share",
-        options: [
-          { word: "share", pos: "v.", zh: "分享" },
-          { word: "argue", pos: "v.", zh: "爭吵" },
-          { word: "refuse", pos: "v.", zh: "拒絕" },
-          { word: "avoid", pos: "v.", zh: "避免" }
-        ],
-        enExp: "Close friends 'share' thoughts and experiences with one another.",
-        zhExp: "好朋友之間會彼此「分享（share）」心事與生活點滴。"
-      },
-      {
-        id: "d22", topic: "daily", topicLabel: "日常生活與家庭",
-        sentence: "When you make a mistake and hurt someone's feelings, you should _________ sincerely.",
-        translation: "當你犯錯並傷害到別人的感情時，你應該真誠地道歉。",
-        correct: "apologize",
-        options: [
-          { word: "apologize", pos: "v.", zh: "道歉" },
-          { word: "celebrate", pos: "v.", zh: "慶祝" },
-          { word: "exercise", pos: "v.", zh: "運動" },
-          { word: "introduce", pos: "v.", zh: "介紹" }
-        ],
-        enExp: "'Apologize' means to say sorry after hurting someone.",
-        zhExp: "犯錯傷害他人時應該真誠「道歉（apologize）」。"
-      },
-      {
-        id: "d23", topic: "daily", topicLabel: "日常生活與家庭",
-        sentence: "Could you please turn down the TV? The _________ is making it hard for me to sleep.",
-        translation: "你可以把電視關小聲一點嗎？噪音讓我很難睡著。",
-        correct: "noise",
-        options: [
-          { word: "noise", pos: "n.", zh: "噪音；聲響" },
-          { word: "color", pos: "n.", zh: "顏色" },
-          { word: "shape", pos: "n.", zh: "形狀" },
-          { word: "taste", pos: "n.", zh: "味道" }
-        ],
-        enExp: "Loud TV sound that prevents sleep is 'noise.'",
-        zhExp: "電視太大聲讓人睡不著的是「噪音（noise）」。"
-      },
-      {
-        id: "d24", topic: "daily", topicLabel: "日常生活與家庭",
-        sentence: "My aunt lives in an _________ on the fifth floor near the MRT station.",
-        translation: "我阿姨住在捷運站附近五樓的一間公寓裡。",
-        correct: "apartment",
-        options: [
-          { word: "apartment", pos: "n.", zh: "公寓" },
-          { word: "umbrella", pos: "n.", zh: "雨傘" },
-          { word: "envelope", pos: "n.", zh: "信封" },
-          { word: "calendar", pos: "n.", zh: "日曆" }
-        ],
-        enExp: "An 'apartment' is a residential unit on a floor of a building.",
-        zhExp: "位於大樓五樓的住宅稱為「公寓（apartment）」。"
-      },
-      {
-        id: "d25", topic: "daily", topicLabel: "日常生活與家庭",
-        sentence: "Please wipe your muddy shoes on the mat before you _________ the house.",
-        translation: "進屋前請先把你沾滿泥巴的鞋子在腳踏墊上擦乾淨。",
-        correct: "enter",
-        options: [
-          { word: "enter", pos: "v.", zh: "進入" },
-          { word: "build", pos: "v.", zh: "建造" },
-          { word: "repair", pos: "v.", zh: "修理" },
-          { word: "forget", pos: "v.", zh: "忘記" }
-        ],
-        enExp: "'Enter' means to go into a room or building.",
-        zhExp: "「enter the house」意為「進入屋內」，進門前擦鞋符合生活常理。"
-      },
-      {
-        id: "d26", topic: "daily", topicLabel: "日常生活與家庭",
-        sentence: "I am really _________ for all the help you gave me while I was sick last week.",
-        translation: "我真的很感謝你上週我生病時給予我的所有幫助。",
-        correct: "thankful",
-        options: [
-          { word: "thankful", pos: "adj.", zh: "感謝的；感激的" },
-          { word: "careful", pos: "adj.", zh: "小心的" },
-          { word: "harmful", pos: "adj.", zh: "有害的" },
-          { word: "nervous", pos: "adj.", zh: "緊張的" }
-        ],
-        enExp: "'Thankful for' means feeling grateful for someone's support.",
-        zhExp: "「be thankful for（對……心存感激）」符合生病受到照顧後表達感謝的語境。"
-      },
-      {
-        id: "d27", topic: "daily", topicLabel: "日常生活與家庭",
-        sentence: "The sofa in our living room is so _________ that Dad often falls asleep on it after work.",
-        translation: "我們客廳的沙發非常舒適，爸爸下班後常常在上面睡著。",
-        correct: "comfortable",
-        options: [
-          { word: "comfortable", pos: "adj.", zh: "舒適的" },
-          { word: "dangerous", pos: "adj.", zh: "危險的" },
-          { word: "expensive", pos: "adj.", zh: "昂貴的" },
-          { word: "difficult", pos: "adj.", zh: "困難的" }
-        ],
-        enExp: "A 'comfortable' sofa makes it easy to relax and fall asleep.",
-        zhExp: "沙發很「舒適（comfortable）」才會讓人容易在上面睡著。"
-      },
-      {
-        id: "d28", topic: "daily", topicLabel: "日常生活與家庭",
-        sentence: "Can you help me _________ this heavy table to the corner of the dining room?",
-        translation: "你能幫我把這張重桌子搬到餐廳的角落嗎？",
-        correct: "move",
-        options: [
-          { word: "move", pos: "v.", zh: "移動；搬動" },
-          { word: "cook", pos: "v.", zh: "烹煮" },
-          { word: "wear", pos: "v.", zh: "穿著" },
-          { word: "read", pos: "v.", zh: "閱讀" }
-        ],
-        enExp: "'Move' means changing the position of a piece of furniture.",
-        zhExp: "將桌子「搬動（move）」到角落最符合語意。"
-      },
-      {
-        id: "d29", topic: "daily", topicLabel: "日常生活與家庭",
-        sentence: "Our neighbor is very friendly; she always _________ warmly when she sees us in the morning.",
-        translation: "我們的鄰居非常友善；她早上看到我們時總是熱情地微笑。",
-        correct: "smiles",
-        options: [
-          { word: "smiles", pos: "v.", zh: "微笑" },
-          { word: "cries", pos: "v.", zh: "哭泣" },
-          { word: "shouts", pos: "v.", zh: "大喊" },
-          { word: "hides", pos: "v.", zh: "躲藏" }
-        ],
-        enExp: "A friendly neighbor 'smiles' warmly in greeting.",
-        zhExp: "友善的鄰居打招呼時會熱情地「微笑（smiles）」。"
-      },
-      {
-        id: "d30", topic: "daily", topicLabel: "日常生活與家庭",
-        sentence: "Grandma keeps all her old family photos in a wooden _________ under her bed.",
-        translation: "奶奶把她所有的家庭舊照片都保存在床底下的一個木箱裡。",
-        correct: "box",
-        options: [
-          { word: "box", pos: "n.", zh: "箱子；盒子" },
-          { word: "cup", pos: "n.", zh: "杯子" },
-          { word: "hat", pos: "n.", zh: "帽子" },
-          { word: "fan", pos: "n.", zh: "電風扇" }
-        ],
-        enExp: "A 'wooden box' is used to store keepsakes and photos.",
-        zhExp: "用來收納舊照片的木製容器是「箱子（box）」。"
-      },
-
-      // ==================== TOPIC: SCHOOL, LEARNING & TECH (30) ====================
-      {
-        id: "s01", topic: "school", topicLabel: "學校、學習與科技",
-        sentence: "Before you hand in your English composition, please check if there are any spelling _________ in it.",
-        translation: "在你交出英文作文之前，請檢查裡面是否有任何拼字錯誤。",
-        correct: "mistakes",
-        options: [
-          { word: "mistakes", pos: "n.", zh: "錯誤" },
-          { word: "habits", pos: "n.", zh: "習慣" },
-          { word: "prizes", pos: "n.", zh: "獎品" },
-          { word: "seasons", pos: "n.", zh: "季節" }
-        ],
-        enExp: "'Spelling mistakes' are errors in how words are spelled.",
-        zhExp: "「spelling mistakes（拼字錯誤）」最符合交作文前檢查的校園情境。"
-      },
-      {
-        id: "s02", topic: "school", topicLabel: "學校、學習與科技",
-        sentence: "Our science teacher asked us to _________ our hands if we knew the answer to her question.",
-        translation: "我們的自然老師要我們如果知道問題的答案就舉手。",
-        correct: "raise",
-        options: [
-          { word: "raise", pos: "v.", zh: "舉起（及物動詞）" },
-          { word: "rise", pos: "v.", zh: "上升（不及物動詞）" },
-          { word: "drop", pos: "v.", zh: "掉落" },
-          { word: "hide", pos: "v.", zh: "躲藏" }
-        ],
-        enExp: "'Raise' is transitive and takes the object 'our hands,' whereas 'rise' cannot take an object.",
-        zhExp: "「raise」為及物動詞，可直接接受詞「our hands（舉手）」；「rise」為不及物動詞，不可直接接受詞。"
-      },
-      {
-        id: "s03", topic: "school", topicLabel: "學校、學習與科技",
-        sentence: "Kevin is very _________ in history; he spends hours reading books about ancient Egypt every week.",
-        translation: "Kevin 對歷史非常感興趣；他每週花好幾個小時閱讀關於古埃及的書籍。",
-        correct: "interested",
-        options: [
-          { word: "interested", pos: "adj.", zh: "感興趣的" },
-          { word: "interesting", pos: "adj.", zh: "有趣的" },
-          { word: "bored", pos: "adj.", zh: "感到無聊的" },
-          { word: "afraid", pos: "adj.", zh: "害怕的" }
-        ],
-        enExp: "'Be interested in' describes a person's feeling toward a subject.",
-        zhExp: "「be interested in + 事物」表示某人對某事「感興趣」；interesting 用來形容事物本身。"
-      },
-      {
-        id: "s04", topic: "school", topicLabel: "學校、學習與科技",
-        sentence: "Students are not allowed to use their smartphones _________ class unless the teacher says they can.",
-        translation: "除非老師允許，否則學生在上課期間不得使用智慧型手機。",
-        correct: "during",
-        options: [
-          { word: "during", pos: "prep.", zh: "在……期間" },
-          { word: "between", pos: "prep.", zh: "在……之間" },
-          { word: "behind", pos: "prep.", zh: "在……後面" },
-          { word: "under", pos: "prep.", zh: "在……下面" }
-        ],
-        enExp: "'During class' means throughout the time a lesson is taking place.",
-        zhExp: "「during + 名詞（class）」表示「在……期間」，符合上課期間禁止用手機的規定。"
-      },
-      {
-        id: "s05", topic: "school", topicLabel: "學校、學習與科技",
-        sentence: "To _________ for the upcoming CAP exam, Mia reviews her vocabulary notes for thirty minutes every night.",
-        translation: "為了準備即將到來的國中教育會考，Mia 每天晚上都複習單字筆記三十分鐘。",
-        correct: "prepare",
-        options: [
-          { word: "prepare", pos: "v.", zh: "準備" },
-          { word: "forget", pos: "v.", zh: "忘記" },
-          { word: "cancel", pos: "v.", zh: "取消" },
-          { word: "invent", pos: "v.", zh: "發明" }
-        ],
-        enExp: "'Prepare for' means getting ready for an important exam.",
-        zhExp: "「prepare for（為……做準備）」與後文「複習單字筆記」語意連貫。"
-      },
-      {
-        id: "s06", topic: "school", topicLabel: "學校、學習與科技",
-        sentence: "The school library has a strict _________: everyone must speak quietly and keep their phones on silent.",
-        translation: "學校圖書館有一項嚴格的規定：每個人都必須小聲說話並將手機調成靜音。",
-        correct: "rule",
-        options: [
-          { word: "rule", pos: "n.", zh: "規定；規則" },
-          { word: "dream", pos: "n.", zh: "夢想" },
-          { word: "menu", pos: "n.", zh: "菜單" },
-          { word: "hobby", pos: "n.", zh: "嗜好" }
-        ],
-        enExp: "A 'rule' tells visitors how they must behave in a library.",
-        zhExp: "冒號後說明必須小聲說話與手機靜音，這屬於圖書館的「規定（rule）」。"
-      },
-      {
-        id: "s07", topic: "school", topicLabel: "學校、學習與科技",
-        sentence: "Although the math problem looked very _________ at first, Leo solved it in less than five minutes.",
-        translation: "雖然這道數學題一開始看起來非常困難，但 Leo 在不到五分鐘內就解出來了。",
-        correct: "difficult",
-        options: [
-          { word: "difficult", pos: "adj.", zh: "困難的" },
-          { word: "simple", pos: "adj.", zh: "簡單的" },
-          { word: "polite", pos: "adj.", zh: "有禮貌的" },
-          { word: "hungry", pos: "adj.", zh: "飢餓的" }
-        ],
-        enExp: "'Although' contrasts looking 'difficult' with being solved quickly.",
-        zhExp: "「Although（雖然）」引導語意轉折，與「不到五分鐘就解出來」對比，故選「困難的（difficult）」。"
-      },
-      {
-        id: "s08", topic: "school", topicLabel: "學校、學習與科技",
-        sentence: "If you don't know the meaning of a new English word, you can look it up in a _________.",
-        translation: "如果你不知道一個新英文單字的意思，你可以查字典。",
-        correct: "dictionary",
-        options: [
-          { word: "dictionary", pos: "n.", zh: "字典" },
-          { word: "refrigerator", pos: "n.", zh: "冰箱" },
-          { word: "playground", pos: "n.", zh: "操場" },
-          { word: "umbrella", pos: "n.", zh: "雨傘" }
-        ],
-        enExp: "A 'dictionary' gives the definitions of words.",
-        zhExp: "查詢單字意思的工具是「字典（dictionary）」。"
-      },
-      {
-        id: "s09", topic: "school", topicLabel: "學校、學習與科技",
-        sentence: "Mr. Chen always _________ his lessons clearly with real-life examples so every student can understand.",
-        translation: "陳老師總是用生活中的實例清楚地講解課程，讓每位學生都能聽懂。",
-        correct: "explains",
-        options: [
-          { word: "explains", pos: "v.", zh: "解釋；講解" },
-          { word: "borrows", pos: "v.", zh: "借入" },
-          { word: "catches", pos: "v.", zh: "抓住" },
-          { word: "wastes", pos: "v.", zh: "浪費" }
-        ],
-        enExp: "'Explains' means making a lesson easy to understand.",
-        zhExp: "「explains（講解；解釋）」搭配「clearly with real-life examples」最符合教學情境。"
-      },
-      {
-        id: "s10", topic: "school", topicLabel: "學校、學習與科技",
-        sentence: "Our class won first _________ in the school singing contest because we practiced every afternoon.",
-        translation: "我們班在全校歌唱比賽中贏得了第一名，因為我們每天下午都練習。",
-        correct: "prize",
-        options: [
-          { word: "prize", pos: "n.", zh: "獎項；名次" },
-          { word: "price", pos: "n.", zh: "價格" },
-          { word: "peace", pos: "n.", zh: "和平" },
-          { word: "piece", pos: "n.", zh: "片；張" }
-        ],
-        enExp: "'First prize' is the top award in a contest; do not confuse it with 'price' (cost).",
-        zhExp: "「first prize」意為「第一名／頭獎」；注意區分拼字相近的 price（價格）、peace（和平）與 piece（一片）。"
-      },
-      {
-        id: "s11", topic: "school", topicLabel: "學校、學習與科技",
-        sentence: "You should pay close _________ to what the teacher is saying instead of looking out the window.",
-        translation: "你應該專心聽老師正在說的話，而不是看著窗外。",
-        correct: "attention",
-        options: [
-          { word: "attention", pos: "n.", zh: "注意力" },
-          { word: "medicine", pos: "n.", zh: "藥物" },
-          { word: "garbage", pos: "n.", zh: "垃圾" },
-          { word: "weather", pos: "n.", zh: "天氣" }
-        ],
-        enExp: "'Pay attention to' is a key CAP collocation meaning to listen carefully.",
-        zhExp: "「pay attention to（注意；專心於）」為國中會考必考固定搭配片語。"
-      },
-      {
-        id: "s12", topic: "school", topicLabel: "學校、學習與科技",
-        sentence: "Reading English stories every day is a great way to _________ your reading speed and vocabulary.",
-        translation: "每天閱讀英文故事是提升閱讀速度和字彙量的好方法。",
-        correct: "improve",
-        options: [
-          { word: "improve", pos: "v.", zh: "改善；提升" },
-          { word: "destroy", pos: "v.", zh: "破壞" },
-          { word: "refuse", pos: "v.", zh: "拒絕" },
-          { word: "happen", pos: "v.", zh: "發生" }
-        ],
-        enExp: "'Improve' means making a language skill better.",
-        zhExp: "「improve（提升；進步）」用來搭配「reading speed and vocabulary」最為恰當。"
-      },
-      {
-        id: "s13", topic: "school", topicLabel: "學校、學習與科技",
-        sentence: "The science fair will take _________ in the school gym next Friday morning.",
-        translation: "科學展覽將於下週五早上在學校體育館舉行。",
-        correct: "place",
-        options: [
-          { word: "place", pos: "n.", zh: "地點（take place 舉行）" },
-          { word: "care", pos: "n.", zh: "照顧" },
-          { word: "part", pos: "n.", zh: "部分" },
-          { word: "note", pos: "n.", zh: "筆記" }
-        ],
-        enExp: "'Take place' means to happen or be held.",
-        zhExp: "「take place」為固定片語，意為「舉行；發生」，等同於 be held。"
-      },
-      {
-        id: "s14", topic: "school", topicLabel: "學校、學習與科技",
-        sentence: "Because Eric studied very hard all semester, he made great _________ on his final exams.",
-        translation: "因為 Eric 整個學期都很努力讀書，他在期末考取得了很大的進步。",
-        correct: "progress",
-        options: [
-          { word: "progress", pos: "n.", zh: "進步" },
-          { word: "trouble", pos: "n.", zh: "麻煩" },
-          { word: "noise", pos: "n.", zh: "噪音" },
-          { word: "excuse", pos: "n.", zh: "藉口" }
-        ],
-        enExp: "'Make progress' means to improve in schoolwork.",
-        zhExp: "「make progress」意為「取得進步」，符合努力讀書後成績提升的因果關係。"
-      },
-      {
-        id: "s15", topic: "school", topicLabel: "學校、學習與科技",
-        sentence: "Could you _________ me your pencil sharpener? Mine broke just a minute ago.",
-        translation: "你可以借我你的削鉛筆機嗎？我的剛剛壞掉了。",
-        correct: "lend",
-        options: [
-          { word: "lend", pos: "v.", zh: "借出" },
-          { word: "borrow", pos: "v.", zh: "借入" },
-          { word: "spend", pos: "v.", zh: "花費" },
-          { word: "cost", pos: "v.", zh: "花費（主詞為物）" }
-        ],
-        enExp: "'Lend + person + thing' means giving something temporarily. 'Borrow' requires 'from' ('borrow sth from sb').",
-        zhExp: "「lend + 人 + 物」表示「借給某人某物」；若用 borrow 則需用「borrow + 物 + from + 人」。"
-      },
-      {
-        id: "s16", topic: "school", topicLabel: "學校、學習與科技",
-        sentence: "Every student in Class 802 has to give a three-minute _________ in front of the class next week.",
-        translation: "802 班的每位學生下週都必須在全班面前發表三分鐘的演講。",
-        correct: "speech",
-        options: [
-          { word: "speech", pos: "n.", zh: "演講" },
-          { word: "bridge", pos: "n.", zh: "橋樑" },
-          { word: "island", pos: "n.", zh: "島嶼" },
-          { word: "kitchen", pos: "n.", zh: "廚房" }
-        ],
-        enExp: "'Give a speech' means delivering a short talk to an audience.",
-        zhExp: "「give a speech」意為「發表演講」，符合在全班面前說話三分鐘的活動。"
-      },
-      {
-        id: "s17", topic: "school", topicLabel: "學校、學習與科技",
-        sentence: "Please _________ to turn off all the classroom lights and fans before you leave school.",
-        translation: "離開學校前，請記得關掉教室裡所有的電燈和電風扇。",
-        correct: "remember",
-        options: [
-          { word: "remember", pos: "v.", zh: "記得" },
-          { word: "decide", pos: "v.", zh: "決定" },
-          { word: "arrive", pos: "v.", zh: "到達" },
-          { word: "belong", pos: "v.", zh: "屬於" }
-        ],
-        enExp: "'Remember to + V' reminds someone not to forget a task.",
-        zhExp: "「remember to + 原形動詞」表示「記得去做某事（尚未做）」。"
-      },
-      {
-        id: "s18", topic: "school", topicLabel: "學校、學習與科技",
-        sentence: "Remember to _________ your password regularly so strangers cannot break into your online account.",
-        translation: "記得定期更改你的密碼，這樣陌生人才不會入侵你的網路帳號。",
-        correct: "change",
-        options: [
-          { word: "change", pos: "v.", zh: "更改；改變" },
-          { word: "share", pos: "v.", zh: "分享" },
-          { word: "drop", pos: "v.", zh: "掉落" },
-          { word: "guess", pos: "v.", zh: "猜測" }
-        ],
-        enExp: "'Change your password' keeps online accounts secure.",
-        zhExp: "為了帳號安全需要定期「更改（change）」密碼。"
-      },
-      {
-        id: "s19", topic: "school", topicLabel: "學校、學習與科技",
-        sentence: "Before you download a free _________ onto your smartphone, check if it is safe and trusted.",
-        translation: "在你的智慧型手機下載免費應用程式之前，請檢查它是否安全且值得信賴。",
-        correct: "app",
-        options: [
-          { word: "app", pos: "n.", zh: "應用程式" },
-          { word: "hat", pos: "n.", zh: "帽子" },
-          { word: "cup", pos: "n.", zh: "杯子" },
-          { word: "pet", pos: "n.", zh: "寵物" }
-        ],
-        enExp: "An 'app' is a software application installed on a smartphone.",
-        zhExp: "下載到手機上的軟體程式稱為「app（應用程式）」。"
-      },
-      {
-        id: "s20", topic: "school", topicLabel: "學校、學習與科技",
-        sentence: "You can find a lot of useful _________ for your science report on the school website.",
-        translation: "你可以在學校網站上找到許多對你的科學報告有用的資訊。",
-        correct: "information",
-        options: [
-          { word: "information", pos: "n.", zh: "資訊；資料（不可數）" },
-          { word: "umbrellas", pos: "n.", zh: "雨傘" },
-          { word: "sandwiches", pos: "n.", zh: "三明治" },
-          { word: "blankets", pos: "n.", zh: "毛毯" }
-        ],
-        enExp: "'Information' is an uncountable noun meaning facts or knowledge.",
-        zhExp: "在網站上查到用於寫報告的內容是「資訊（information）」，為不可數名詞。"
-      },
-      {
-        id: "s21", topic: "school", topicLabel: "學校、學習與科技",
-        sentence: "With modern _________, people can talk face-to-face with friends on the other side of the world.",
-        translation: "有了現代科技，人們可以與地球另一端的朋友面對面視訊交談。",
-        correct: "technology",
-        options: [
-          { word: "technology", pos: "n.", zh: "科技" },
-          { word: "history", pos: "n.", zh: "歷史" },
-          { word: "medicine", pos: "n.", zh: "藥物" },
-          { word: "furniture", pos: "n.", zh: "家具" }
-        ],
-        enExp: "'Modern technology' enables global video communication.",
-        zhExp: "能夠與世界各地的朋友視訊通話是拜現代「科技（technology）」所賜。"
-      },
-      {
-        id: "s22", topic: "school", topicLabel: "學校、學習與科技",
-        sentence: "The school basketball team _________ every morning at 7:00 so they can win the city championship.",
-        translation: "學校籃球隊每天早上七點練習，這樣他們才能贏得全市冠軍。",
-        correct: "practices",
-        options: [
-          { word: "practices", pos: "v.", zh: "練習" },
-          { word: "guesses", pos: "v.", zh: "猜測" },
-          { word: "orders", pos: "v.", zh: "點餐" },
-          { word: "cancels", pos: "v.", zh: "取消" }
-        ],
-        enExp: "'Practices' means training regularly to improve.",
-        zhExp: "為了贏得冠軍而每天早上訓練，應選「practices（練習）」。"
-      },
-      {
-        id: "s23", topic: "school", topicLabel: "學校、學習與科技",
-        sentence: "Don't be _________ to ask questions in class; teachers are always happy to help you learn.",
-        translation: "不要害怕在課堂上發問；老師總是很樂意幫助你學習。",
-        correct: "afraid",
-        options: [
-          { word: "afraid", pos: "adj.", zh: "害怕的" },
-          { word: "ready", pos: "adj.", zh: "準備好的" },
-          { word: "glad", pos: "adj.", zh: "高興的" },
-          { word: "able", pos: "adj.", zh: "能夠的" }
-        ],
-        enExp: "'Don't be afraid to + V' encourages students to speak up.",
-        zhExp: "「Don't be afraid to...」意為「不要害怕去……」，鼓勵學生勇於發問。"
-      },
-      {
-        id: "s24", topic: "school", topicLabel: "學校、學習與科技",
-        sentence: "All ninth graders have to take an _________ examination in May before entering senior high school.",
-        translation: "所有九年級學生在進入高中之前，都必須在五月參加一場重要的考試。",
-        correct: "important",
-        options: [
-          { word: "important", pos: "adj.", zh: "重要的" },
-          { word: "careless", pos: "adj.", zh: "粗心的" },
-          { word: "delicious", pos: "adj.", zh: "美味的" },
-          { word: "thirsty", pos: "adj.", zh: "口渴的" }
-        ],
-        enExp: "An 'important examination' describes a major exam like the CAP.",
-        zhExp: "升高中前五月的會考是一場「重要的（important）」考試。"
-      },
-      {
-        id: "s25", topic: "school", topicLabel: "學校、學習與科技",
-        sentence: "Amy felt very _________ before her piano performance because hundreds of people were watching her.",
-        translation: "Amy 在鋼琴表演前感到非常緊張，因為有數百人正看著她。",
-        correct: "nervous",
-        options: [
-          { word: "nervous", pos: "adj.", zh: "緊張的" },
-          { word: "lazy", pos: "adj.", zh: "懶惰的" },
-          { word: "sleepy", pos: "adj.", zh: "想睡的" },
-          { word: "full", pos: "adj.", zh: "飽的" }
-        ],
-        enExp: "'Nervous' describes feeling anxious before performing in public.",
-        zhExp: "在數百人面前上台表演前通常會感到「緊張（nervous）」。"
-      },
-      {
-        id: "s26", topic: "school", topicLabel: "學校、學習與科技",
-        sentence: "Please _________ your email address carefully before clicking the 'Send' button.",
-        translation: "在點擊「傳送」按鈕之前，請仔細檢查你的電子郵件地址。",
-        correct: "check",
-        options: [
-          { word: "check", pos: "v.", zh: "檢查；核對" },
-          { word: "throw", pos: "v.", zh: "丟棄" },
-          { word: "break", pos: "v.", zh: "打破" },
-          { word: "climb", pos: "v.", zh: "攀爬" }
-        ],
-        enExp: "'Check' means verifying information is accurate before sending.",
-        zhExp: "按傳送前需要仔細「檢查（check）」地址是否正確。"
-      },
-      {
-        id: "s27", topic: "school", topicLabel: "學校、學習與科技",
-        sentence: "If you want to join the school photography club, please _________ in this form by Friday.",
-        translation: "如果你想加入學校攝影社，請在星期五前填寫這份表格。",
-        correct: "fill",
-        options: [
-          { word: "fill", pos: "v.", zh: "填寫（fill in）" },
-          { word: "turn", pos: "v.", zh: "轉動" },
-          { word: "pick", pos: "v.", zh: "挑選" },
-          { word: "blow", pos: "v.", zh: "吹" }
-        ],
-        enExp: "'Fill in a form' means writing required information onto a document.",
-        zhExp: "「fill in this form」意為「填寫這份表格」，為社團報名常見用語。"
-      },
-      {
-        id: "s28", topic: "school", topicLabel: "學校、學習與科技",
-        sentence: "Our computer room has thirty new _________ with wide screens for students to use.",
-        translation: "我們的電腦教室有三十台附有寬螢幕的新電腦供學生使用。",
-        correct: "computers",
-        options: [
-          { word: "computers", pos: "n.", zh: "電腦" },
-          { word: "bicycles", pos: "n.", zh: "腳踏車" },
-          { word: "sandwiches", pos: "n.", zh: "三明治" },
-          { word: "umbrellas", pos: "n.", zh: "雨傘" }
-        ],
-        enExp: "'Computers' with wide screens belong in a school computer room.",
-        zhExp: "電腦教室裡供學生使用的是附有寬螢幕的「電腦（computers）」。"
-      },
-      {
-        id: "s29", topic: "school", topicLabel: "學校、學習與科技",
-        sentence: "Children are naturally _________ about the world and love asking 'why' questions.",
-        translation: "孩子們天生對世界充滿好奇，喜歡問「為什麼」的問題。",
-        correct: "curious",
-        options: [
-          { word: "curious", pos: "adj.", zh: "好奇的" },
-          { word: "serious", pos: "adj.", zh: "嚴肅的" },
-          { word: "famous", pos: "adj.", zh: "有名的" },
-          { word: "scared", pos: "adj.", zh: "害怕的" }
-        ],
-        enExp: "'Curious about' describes an eagerness to learn and ask questions.",
-        zhExp: "「be curious about（對……感到好奇）」符合孩子愛問「為什麼」的特質。"
-      },
-      {
-        id: "s30", topic: "school", topicLabel: "學校、學習與科技",
-        sentence: "David felt _________ of himself after he won second place in the national English speech contest.",
-        translation: "David 在全國英語演講比賽獲得第二名後，為自己感到驕傲。",
-        correct: "proud",
-        options: [
-          { word: "proud", pos: "adj.", zh: "驕傲的；自豪的" },
-          { word: "afraid", pos: "adj.", zh: "害怕的" },
-          { word: "sick", pos: "adj.", zh: "生病的" },
-          { word: "bored", pos: "adj.", zh: "無聊的" }
-        ],
-        enExp: "'Proud of oneself' expresses satisfaction with a personal achievement.",
-        zhExp: "「be proud of（以……為傲）」符合比賽得獎後的成就感。"
-      },
-
-      // ==================== TOPIC: HEALTH, FOOD & NATURE (30) ====================
-      {
-        id: "h01", topic: "health", topicLabel: "健康、飲食與自然",
-        sentence: "We should _________ paper, glass, and plastic bottles instead of throwing them into the trash.",
-        translation: "我們應該回收紙張、玻璃和塑膠瓶，而不是把它們丟進垃圾桶。",
-        correct: "recycle",
-        options: [
-          { word: "recycle", pos: "v.", zh: "回收再利用" },
-          { word: "pollute", pos: "v.", zh: "污染" },
-          { word: "waste", pos: "v.", zh: "浪費" },
-          { word: "burn", pos: "v.", zh: "燃燒" }
-        ],
-        enExp: "'Recycle' means processing used materials so they can be reused.",
-        zhExp: "對紙張、玻璃與塑膠瓶做資源分類再利用，應選「recycle（回收）」。"
-      },
-      {
-        id: "h02", topic: "health", topicLabel: "健康、飲食與自然",
-        sentence: "Factories must not dump dirty water into rivers because it will _________ the water and kill fish.",
-        translation: "工廠不可將髒水排入河流中，因為這會污染水源並殺死魚類。",
-        correct: "pollute",
-        options: [
-          { word: "pollute", pos: "v.", zh: "污染" },
-          { word: "protect", pos: "v.", zh: "保護" },
-          { word: "clean", pos: "v.", zh: "清潔" },
-          { word: "save", pos: "v.", zh: "拯救" }
-        ],
-        enExp: "'Pollute' means making water or air dirty and harmful.",
-        zhExp: "排入髒水會導致河流「污染（pollute）」並害死魚群。"
-      },
-      {
-        id: "h03", topic: "health", topicLabel: "健康、飲食與自然",
-        sentence: "Turning off the lights when you leave a room is a simple way to save _________.",
-        translation: "離開房間時隨手關燈是節約能源的簡單方法。",
-        correct: "energy",
-        options: [
-          { word: "energy", pos: "n.", zh: "能源；能量" },
-          { word: "traffic", pos: "n.", zh: "交通" },
-          { word: "garbage", pos: "n.", zh: "垃圾" },
-          { word: "trouble", pos: "n.", zh: "麻煩" }
-        ],
-        enExp: "'Save energy' means reducing electricity usage.",
-        zhExp: "「save energy」意為「節約能源」，符合隨手關燈的環保行為。"
-      },
-      {
-        id: "h04", topic: "health", topicLabel: "健康、飲食與自然",
-        sentence: "The bakery near our school sells _________ bread every afternoon; it smells wonderful!",
-        translation: "我們學校附近的麵包店每天下午都賣新鮮出爐的麵包；聞起來棒極了！",
-        correct: "fresh",
-        options: [
-          { word: "fresh", pos: "adj.", zh: "新鮮的" },
-          { word: "salty", pos: "adj.", zh: "鹹的" },
-          { word: "dirty", pos: "adj.", zh: "髒的" },
-          { word: "lazy", pos: "adj.", zh: "懶惰的" }
-        ],
-        enExp: "'Fresh bread' means newly baked bread that smells delicious.",
-        zhExp: "「fresh bread（新鮮麵包）」符合麵包店下午出爐且香氣四溢的情境。"
-      },
-      {
-        id: "h05", topic: "health", topicLabel: "健康、飲食與自然",
-        sentence: "Could I have a glass of cold water, please? The beef noodles are a little too _________ for me.",
-        translation: "請給我一杯冷水好嗎？這碗牛肉麵對我來說有點太辣了。",
-        correct: "spicy",
-        options: [
-          { word: "spicy", pos: "adj.", zh: "辛辣的" },
-          { word: "sweet", pos: "adj.", zh: "甜的" },
-          { word: "sour", pos: "adj.", zh: "酸的" },
-          { word: "crispy", pos: "adj.", zh: "酥脆的" }
-        ],
-        enExp: "Needing cold water while eating noodles indicates the food is 'spicy.'",
-        zhExp: "吃牛肉麵時急需喝冷水，最合理的原因是食物太「辣（spicy）」。"
-      },
-      {
-        id: "h06", topic: "health", topicLabel: "健康、飲食與自然",
-        sentence: "A strong _________ hit eastern Taiwan last night, bringing heavy rain and powerful winds.",
-        translation: "昨晚一場強烈的颱風襲擊了台灣東部，帶來豪雨和強風。",
-        correct: "typhoon",
-        options: [
-          { word: "typhoon", pos: "n.", zh: "颱風" },
-          { word: "rainbow", pos: "n.", zh: "彩虹" },
-          { word: "picnic", pos: "n.", zh: "野餐" },
-          { word: "concert", pos: "n.", zh: "演唱會" }
-        ],
-        enExp: "A 'typhoon' is a tropical storm bringing heavy rain and strong winds.",
-        zhExp: "帶來豪雨和強風並襲擊台灣東部的自然現象是「颱風（typhoon）」。"
-      },
-      {
-        id: "h07", topic: "health", topicLabel: "健康、飲食與自然",
-        sentence: "Please don't _________ too much water when you brush your teeth; turn off the tap while brushing.",
-        translation: "刷牙時請不要浪費太多水；刷牙時把水龍頭關掉。",
-        correct: "waste",
-        options: [
-          { word: "waste", pos: "v.", zh: "浪費" },
-          { word: "collect", pos: "v.", zh: "收集" },
-          { word: "boil", pos: "v.", zh: "煮沸" },
-          { word: "freeze", pos: "v.", zh: "結冰" }
-        ],
-        enExp: "'Waste' means using water carelessly when it isn't needed.",
-        zhExp: "刷牙時不關水龍頭會「浪費（waste）」水資源。"
-      },
-      {
-        id: "h08", topic: "health", topicLabel: "健康、飲食與自然",
-        sentence: "The air in the high mountains is much _________ than the air in the busy city.",
-        translation: "高山上的空氣比繁忙城市裡的空氣乾淨許多。",
-        correct: "cleaner",
-        options: [
-          { word: "cleaner", pos: "adj.", zh: "更乾淨的" },
-          { word: "heavier", pos: "adj.", zh: "更重的" },
-          { word: "noisier", pos: "adj.", zh: "更吵的" },
-          { word: "darker", pos: "adj.", zh: "更暗的" }
-        ],
-        enExp: "Mountain air has less pollution and is 'cleaner' than city air.",
-        zhExp: "高山空氣較無污染，因此比城市空氣「更乾淨（cleaner）」。"
-      },
-      {
-        id: "h09", topic: "health", topicLabel: "健康、飲食與自然",
-        sentence: "Scientists are working hard to _________ the Earth by finding cleaner ways to make electricity.",
-        translation: "科學家們正努力透過尋找更潔淨的發電方式來保護地球。",
-        correct: "protect",
-        options: [
-          { word: "protect", pos: "v.", zh: "保護" },
-          { word: "attack", pos: "v.", zh: "攻擊" },
-          { word: "ignore", pos: "v.", zh: "忽視" },
-          { word: "harm", pos: "v.", zh: "傷害" }
-        ],
-        enExp: "'Protect the Earth' means keeping our planet safe from pollution.",
-        zhExp: "尋找潔淨能源的目的是為了「保護（protect）」地球。"
-      },
-      {
-        id: "h10", topic: "health", topicLabel: "健康、飲食與自然",
-        sentence: "The sun _________ in the east and sets in the west every single day.",
-        translation: "太陽每天從東方升起，從西方落下。",
-        correct: "rises",
-        options: [
-          { word: "rises", pos: "v.", zh: "升起（不及物動詞）" },
-          { word: "raises", pos: "v.", zh: "舉起（及物動詞）" },
-          { word: "drops", pos: "v.", zh: "掉落" },
-          { word: "hides", pos: "v.", zh: "躲藏" }
-        ],
-        enExp: "'Rises' is intransitive and describes the sun moving upward on its own.",
-        zhExp: "太陽自己升起不接受詞，必須用不及物動詞「rises」；raises 為及物動詞，後面必須加受詞。"
-      },
-      {
-        id: "h11", topic: "health", topicLabel: "健康、飲食與自然",
-        sentence: "Eating plenty of fresh vegetables and fruit every day is good for your _________.",
-        translation: "每天吃大量新鮮蔬果對你的健康有益。",
-        correct: "health",
-        options: [
-          { word: "health", pos: "n.", zh: "健康" },
-          { word: "wealth", pos: "n.", zh: "財富" },
-          { word: "traffic", pos: "n.", zh: "交通" },
-          { word: "homework", pos: "n.", zh: "功課" }
-        ],
-        enExp: "'Good for your health' highlights the benefit of a balanced diet.",
-        zhExp: "多吃新鮮蔬果對「健康（health）」有益。"
-      },
-      {
-        id: "h12", topic: "health", topicLabel: "健康、飲食與自然",
-        sentence: "Peter caught a bad cold yesterday; he has a high _________ and a sore throat today.",
-        translation: "Peter 昨天得了重感冒；他今天發高燒且喉嚨痛。",
-        correct: "fever",
-        options: [
-          { word: "fever", pos: "n.", zh: "發燒" },
-          { word: "present", pos: "n.", zh: "禮物" },
-          { word: "corner", pos: "n.", zh: "角落" },
-          { word: "bridge", pos: "n.", zh: "橋樑" }
-        ],
-        enExp: "'Have a high fever' is a common symptom of catching a bad cold.",
-        zhExp: "「have a high fever」意為「發高燒」，符合重感冒的症狀。"
-      },
-      {
-        id: "h13", topic: "health", topicLabel: "健康、飲食與自然",
-        sentence: "The doctor told Mrs. Wang to take this _________ three times a day after meals.",
-        translation: "醫生告訴王太太這份藥每天三餐飯後服用。",
-        correct: "medicine",
-        options: [
-          { word: "medicine", pos: "n.", zh: "藥物" },
-          { word: "station", pos: "n.", zh: "車站" },
-          { word: "library", pos: "n.", zh: "圖書館" },
-          { word: "holiday", pos: "n.", zh: "假日" }
-        ],
-        enExp: "'Take medicine' means swallowing pills or liquid prescribed by a doctor.",
-        zhExp: "「take medicine」意為「吃藥／服藥」，符合醫生囑咐三餐飯後服用的語境。"
-      },
-      {
-        id: "h14", topic: "health", topicLabel: "健康、飲食與自然",
-        sentence: "Before buying fruit at the market, my mom always checks if it is _________ and sweet.",
-        translation: "在市場買水果之前，我媽媽總是會檢查水果是否多汁又甜。",
-        correct: "juicy",
-        options: [
-          { word: "juicy", pos: "adj.", zh: "多汁的" },
-          { word: "noisy", pos: "adj.", zh: "吵雜的" },
-          { word: "windy", pos: "adj.", zh: "風大的" },
-          { word: "cloudy", pos: "adj.", zh: "多雲的" }
-        ],
-        enExp: "'Juicy' describes fresh fruit full of juice.",
-        zhExp: "形容水果新鮮好吃常用「juicy（多汁的）」。"
-      },
-      {
-        id: "h15", topic: "health", topicLabel: "健康、飲食與自然",
-        sentence: "Many wild animals are losing their homes because people are cutting down too many _________.",
-        translation: "許多野生動物正在失去家園，因為人類砍伐了太多樹木。",
-        correct: "trees",
-        options: [
-          { word: "trees", pos: "n.", zh: "樹木" },
-          { word: "bridges", pos: "n.", zh: "橋樑" },
-          { word: "screens", pos: "n.", zh: "螢幕" },
-          { word: "benches", pos: "n.", zh: "長椅" }
-        ],
-        enExp: "'Cutting down trees' destroys forest habitats for wildlife.",
-        zhExp: "「cutting down trees（砍伐樹木）」會破壞森林棲地，使野生動物失去家園。"
-      },
-      {
-        id: "h16", topic: "health", topicLabel: "健康、飲食與自然",
-        sentence: "Taking the MRT or riding a bicycle instead of driving helps reduce air _________.",
-        translation: "搭乘捷運或騎腳踏車代替開車有助於減少空氣污染。",
-        correct: "pollution",
-        options: [
-          { word: "pollution", pos: "n.", zh: "污染" },
-          { word: "vacation", pos: "n.", zh: "假期" },
-          { word: "question", pos: "n.", zh: "問題" },
-          { word: "language", pos: "n.", zh: "語言" }
-        ],
-        enExp: "'Air pollution' refers to exhaust smoke and harmful gases.",
-        zhExp: "「air pollution」意為「空氣污染」，搭乘大眾運輸能有效減少空污。"
-      },
-      {
-        id: "h17", topic: "health", topicLabel: "健康、飲食與自然",
-        sentence: "The strawberries at this farm look very _________; let's pick a basket to take home.",
-        translation: "這座農場的草莓看起來非常美味；我們採一籃帶回家吧。",
-        correct: "delicious",
-        options: [
-          { word: "delicious", pos: "adj.", zh: "美味的" },
-          { word: "dangerous", pos: "adj.", zh: "危險的" },
-          { word: "nervous", pos: "adj.", zh: "緊張的" },
-          { word: "serious", pos: "adj.", zh: "嚴肅的" }
-        ],
-        enExp: "'Delicious' describes food that looks or tastes great.",
-        zhExp: "形容草莓看起來很好吃應選「delicious（美味的）」。"
-      },
-      {
-        id: "h18", topic: "health", topicLabel: "健康、飲食與自然",
-        sentence: "Regular _________ such as swimming and jogging keeps both your body and mind strong.",
-        translation: "規律的運動（如游泳和慢跑）能讓你的身心都保持強健。",
-        correct: "exercise",
-        options: [
-          { word: "exercise", pos: "n.", zh: "運動；鍛鍊" },
-          { word: "garbage", pos: "n.", zh: "垃圾" },
-          { word: "trouble", pos: "n.", zh: "麻煩" },
-          { word: "homework", pos: "n.", zh: "功課" }
-        ],
-        enExp: "Swimming and jogging are forms of physical 'exercise.'",
-        zhExp: "游泳和慢跑都屬於「運動（exercise）」，能強健身心。"
-      },
-      {
-        id: "h19", topic: "health", topicLabel: "健康、飲食與自然",
-        sentence: "You shouldn't eat too much candy or drink sugary tea if you want to _________ weight.",
-        translation: "如果你想減重，就不應該吃太多糖果或喝含糖飲料。",
-        correct: "lose",
-        options: [
-          { word: "lose", pos: "v.", zh: "減輕；失去（lose weight 減重）" },
-          { word: "win", pos: "v.", zh: "贏得" },
-          { word: "catch", pos: "v.", zh: "抓住" },
-          { word: "hold", pos: "v.", zh: "握住" }
-        ],
-        enExp: "'Lose weight' is the standard phrase for becoming lighter.",
-        zhExp: "「lose weight」為固定搭配片語，意為「減重；瘦身」。"
-      },
-      {
-        id: "h20", topic: "health", topicLabel: "健康、飲食與自然",
-        sentence: "The water in this mountain stream is so _________ that you can see small fish swimming at the bottom.",
-        translation: "這條山間小溪的水非常清澈，你可以看到小魚在水底游動。",
-        correct: "clear",
-        options: [
-          { word: "clear", pos: "adj.", zh: "清澈的；清楚的" },
-          { word: "muddy", pos: "adj.", zh: "泥濘混濁的" },
-          { word: "noisy", pos: "adj.", zh: "吵雜的" },
-          { word: "heavy", pos: "adj.", zh: "沉重的" }
-        ],
-        enExp: "'Clear' water allows you to see straight to the bottom.",
-        zhExp: "能看見水底小魚游動，代表溪水非常「清澈（clear）」。"
-      },
-      {
-        id: "h21", topic: "health", topicLabel: "健康、飲食與自然",
-        sentence: "Plastic bags take hundreds of years to _________ down in nature, so we should use reusable bags.",
-        translation: "塑膠袋在自然界需要數百年才能分解，所以我們應該使用環保袋。",
-        correct: "break",
-        options: [
-          { word: "break", pos: "v.", zh: "分解；破碎（break down）" },
-          { word: "write", pos: "v.", zh: "寫" },
-          { word: "climb", pos: "v.", zh: "爬" },
-          { word: "speak", pos: "v.", zh: "說" }
-        ],
-        enExp: "'Break down' means decomposing naturally over time.",
-        zhExp: "「break down」在環境科學語境中意為「（物質）分解」。"
-      },
-      {
-        id: "h22", topic: "health", topicLabel: "健康、飲食與自然",
-        sentence: "During summer, bees fly from flower to flower to collect _________ and make honey.",
-        translation: "夏天時，蜜蜂在花朵間飛舞採集花蜜並釀造蜂蜜。",
-        correct: "nectar",
-        options: [
-          { word: "nectar", pos: "n.", zh: "花蜜" },
-          { word: "paper", pos: "n.", zh: "紙張" },
-          { word: "metal", pos: "n.", zh: "金屬" },
-          { word: "chalk", pos: "n.", zh: "粉筆" }
-        ],
-        enExp: "Bees gather 'nectar' from flowers to produce honey.",
-        zhExp: "蜜蜂從花朵採集並用來釀蜜的是「花蜜（nectar）」。"
-      },
-      {
-        id: "h23", topic: "health", topicLabel: "健康、飲食與自然",
-        sentence: "If you have a terrible toothache, you should go see a _________ right away.",
-        translation: "如果你牙痛得很厲害，你應該立刻去看牙醫。",
-        correct: "dentist",
-        options: [
-          { word: "dentist", pos: "n.", zh: "牙醫" },
-          { word: "waiter", pos: "n.", zh: "服務生" },
-          { word: "driver", pos: "n.", zh: "司機" },
-          { word: "farmer", pos: "n.", zh: "農夫" }
-        ],
-        enExp: "A 'dentist' treats toothaches and cares for teeth.",
-        zhExp: "治療牙痛的醫生是「牙醫（dentist）」。"
-      },
-      {
-        id: "h24", topic: "health", topicLabel: "健康、飲食與自然",
-        sentence: "Drinking eight glasses of _________ water every day helps keep your skin healthy.",
-        translation: "每天喝八杯乾淨的水有助於保持皮膚健康。",
-        correct: "clean",
-        options: [
-          { word: "clean", pos: "adj.", zh: "乾淨的" },
-          { word: "dirty", pos: "adj.", zh: "髒的" },
-          { word: "salty", pos: "adj.", zh: "鹹的" },
-          { word: "heavy", pos: "adj.", zh: "重的" }
-        ],
-        enExp: "'Clean water' is safe and healthy to drink.",
-        zhExp: "每天喝八杯「乾淨的（clean）」水有助健康。"
-      },
-      {
-        id: "h25", topic: "health", topicLabel: "健康、飲食與自然",
-        sentence: "Many birds fly _________ to warmer places before the cold winter arrives.",
-        translation: "許多鳥類在寒冷的冬天來臨前會飛往南方較溫暖的地方。",
-        correct: "south",
-        options: [
-          { word: "south", pos: "adv.", zh: "向南方" },
-          { word: "inside", pos: "adv.", zh: "在裡面" },
-          { word: "behind", pos: "adv.", zh: "在後面" },
-          { word: "under", pos: "prep.", zh: "在下面" }
-        ],
-        enExp: "Birds migrate 'south' in winter to find warmer weather.",
-        zhExp: "冬天來臨前候鳥會往「南方（south）」較溫暖處遷徙。"
-      },
-      {
-        id: "h26", topic: "health", topicLabel: "健康、飲食與自然",
-        sentence: "Too much fast food and too little sleep can _________ your health.",
-        translation: "吃太多速食和睡眠不足會傷害你的健康。",
-        correct: "harm",
-        options: [
-          { word: "harm", pos: "v.", zh: "傷害；損害" },
-          { word: "help", pos: "v.", zh: "幫助" },
-          { word: "save", pos: "v.", zh: "拯救" },
-          { word: "build", pos: "v.", zh: "建造" }
-        ],
-        enExp: "'Harm your health' means negatively affecting your physical well-being.",
-        zhExp: "速食與熬夜會「損害（harm）」健康。"
-      },
-      {
-        id: "h27", topic: "health", topicLabel: "健康、飲食與自然",
-        sentence: "The farmer planted hundreds of apple _________ on the hill ten years ago.",
-        translation: "那位農夫十年前在山坡上種了數百棵蘋果樹。",
-        correct: "trees",
-        options: [
-          { word: "trees", pos: "n.", zh: "樹" },
-          { word: "chairs", pos: "n.", zh: "椅子" },
-          { word: "shoes", pos: "n.", zh: "鞋子" },
-          { word: "clocks", pos: "n.", zh: "時鐘" }
-        ],
-        enExp: "Farmers plant fruit 'trees' on hills and orchards.",
-        zhExp: "農夫在山坡上種植的是蘋果「樹（trees）」。"
-      },
-      {
-        id: "h28", topic: "health", topicLabel: "健康、飲食與自然",
-        sentence: "Wear a hat and sunglasses when you hike in the sun to protect your _________.",
-        translation: "在陽光下健行時戴上帽子和太陽眼鏡，以保護你的皮膚和眼睛。",
-        correct: "eyes",
-        options: [
-          { word: "eyes", pos: "n.", zh: "眼睛" },
-          { word: "shoes", pos: "n.", zh: "鞋子" },
-          { word: "books", pos: "n.", zh: "書本" },
-          { word: "keys", pos: "n.", zh: "鑰匙" }
-        ],
-        enExp: "Sunglasses are worn specifically to protect your 'eyes' from bright sunlight.",
-        zhExp: "戴太陽眼鏡主要是為了保護「眼睛（eyes）」免受強光照射。"
-      },
-      {
-        id: "h29", topic: "health", topicLabel: "健康、飲食與自然",
-        sentence: "After running five kilometers, Eric was very _________ and drank two bottles of water.",
-        translation: "跑完五公里後，Eric 非常口渴，喝了兩瓶水。",
-        correct: "thirsty",
-        options: [
-          { word: "thirsty", pos: "adj.", zh: "口渴的" },
-          { word: "hungry", pos: "adj.", zh: "飢餓的" },
-          { word: "sleepy", pos: "adj.", zh: "想睡的" },
-          { word: "angry", pos: "adj.", zh: "生氣的" }
-        ],
-        enExp: "Drinking two bottles of water shows he was 'thirsty.'",
-        zhExp: "連喝兩瓶水的原因是跑步後非常「口渴（thirsty）」。"
-      },
-      {
-        id: "h30", topic: "health", topicLabel: "健康、飲食與自然",
-        sentence: "In autumn, the green _________ on the maple trees turn bright red and yellow.",
-        translation: "在秋天，楓樹上綠色的葉子會變成鮮豔的紅色和黃色。",
-        correct: "leaves",
-        options: [
-          { word: "leaves", pos: "n.", zh: "樹葉（leaf 的複數）" },
-          { word: "rocks", pos: "n.", zh: "岩石" },
-          { word: "clouds", pos: "n.", zh: "雲朵" },
-          { word: "waves", pos: "n.", zh: "海浪" }
-        ],
-        enExp: "'Leaves' change color on maple trees in autumn.",
-        zhExp: "秋天楓樹會變紅變黃的是「樹葉（leaves）」。"
-      },
-
-      // ==================== TOPIC: TRAVEL, CULTURE & SOCIETY (30) ====================
-      {
-        id: "t01", topic: "travel", topicLabel: "旅遊、文化與社會",
-        sentence: "Excuse me, how much does this pair of sneakers _________?",
-        translation: "不好意思，請問這雙運動鞋要多少錢？",
-        correct: "cost",
-        options: [
-          { word: "cost", pos: "v.", zh: "花費（主詞為事物）" },
-          { word: "spend", pos: "v.", zh: "花費（主詞為人）" },
-          { word: "pay", pos: "v.", zh: "付款（主詞為人）" },
-          { word: "buy", pos: "v.", zh: "購買（主詞為人）" }
-        ],
-        enExp: "When the subject is an item ('this pair of sneakers'), use 'cost' for price.",
-        zhExp: "主詞為物品「this pair of sneakers」時，詢問價格必須用動詞「cost」；spend、pay、buy 的主詞皆須為「人」。"
-      },
-      {
-        id: "t02", topic: "travel", topicLabel: "旅遊、文化與社會",
-        sentence: "The restaurant is always _________ on weekends, so you had better book a table in advance.",
-        translation: "這家餐廳週末總是客滿，所以你最好提前訂位。",
-        correct: "crowded",
-        options: [
-          { word: "crowded", pos: "adj.", zh: "擁擠的；客滿的" },
-          { word: "empty", pos: "adj.", zh: "空的" },
-          { word: "lonely", pos: "adj.", zh: "孤單的" },
-          { word: "quiet", pos: "adj.", zh: "安靜的" }
-        ],
-        enExp: "'Crowded' means full of customers, explaining why booking early is needed.",
-        zhExp: "因為餐廳週末總是「客滿／擁擠（crowded）」，所以才需要提前訂位。"
-      },
-      {
-        id: "t03", topic: "travel", topicLabel: "旅遊、文化與社會",
-        sentence: "Please keep your _________ in case you want to exchange the shirt for a larger size later.",
-        translation: "請保留您的收據，以防您之後想把這件襯衫換成大一號的尺寸。",
-        correct: "receipt",
-        options: [
-          { word: "receipt", pos: "n.", zh: "收據；發票" },
-          { word: "secret", pos: "n.", zh: "秘密" },
-          { word: "planet", pos: "n.", zh: "星球" },
-          { word: "forest", pos: "n.", zh: "森林" }
-        ],
-        enExp: "A 'receipt' is proof of purchase needed to exchange store items.",
-        zhExp: "退換貨時需要出示的購買憑證是「收據／發票（receipt）」。"
-      },
-      {
-        id: "t04", topic: "travel", topicLabel: "旅遊、文化與社會",
-        sentence: "The train to Kaohsiung _________ at 8:30 a.m., so we must arrive at the station before 8:15.",
-        translation: "開往高雄的火車早上八點半發車，所以我們必須在八點十五分前抵達車站。",
-        correct: "leaves",
-        options: [
-          { word: "leaves", pos: "v.", zh: "離開；出發" },
-          { word: "stays", pos: "v.", zh: "停留" },
-          { word: "waits", pos: "v.", zh: "等待" },
-          { word: "falls", pos: "v.", zh: "落下" }
-        ],
-        enExp: "'Leaves' is used for scheduled departures of trains and buses.",
-        zhExp: "火車、飛機等交通工具按時刻表「發車／出發」常用動詞「leaves」。"
-      },
-      {
-        id: "t05", topic: "travel", topicLabel: "旅遊、文化與社會",
-        sentence: "All the T-shirts in this store are on _________ today—you can get two for the price of one!",
-        translation: "這家店裡所有的 T 恤今天都在特價中——買一送一！",
-        correct: "sale",
-        options: [
-          { word: "sale", pos: "n.", zh: "特價；拍賣（on sale 特價中）" },
-          { word: "time", pos: "n.", zh: "時間" },
-          { word: "duty", pos: "n.", zh: "職責" },
-          { word: "fire", pos: "n.", zh: "火災" }
-        ],
-        enExp: "'On sale' means offered at a special discounted price.",
-        zhExp: "「on sale」為固定片語，意為「特價中；減價出售」，符合買一送一的促銷說明。"
-      },
-      {
-        id: "t06", topic: "travel", topicLabel: "旅遊、文化與社會",
-        sentence: "The firefighter was very _________; he rushed into the burning house to save the trapped child.",
-        translation: "那位消防員非常勇敢；他衝進燃燒的房子裡救出受困的孩子。",
-        correct: "brave",
-        options: [
-          { word: "brave", pos: "adj.", zh: "勇敢的" },
-          { word: "shy", pos: "adj.", zh: "害羞的" },
-          { word: "weak", pos: "adj.", zh: "虛弱的" },
-          { word: "boring", pos: "adj.", zh: "無聊的" }
-        ],
-        enExp: "Rushing into a fire to rescue someone demonstrates courage ('brave').",
-        zhExp: "衝進火場救人展現了極大的勇氣，因此應選「brave（勇敢的）」。"
-      },
-      {
-        id: "t07", topic: "travel", topicLabel: "旅遊、文化與社會",
-        sentence: "It is important to be _________ to elders and say 'please' and 'thank you' in conversation.",
-        translation: "對長輩有禮貌並在對話中說「請」和「謝謝」是很重要的。",
-        correct: "polite",
-        options: [
-          { word: "polite", pos: "adj.", zh: "有禮貌的" },
-          { word: "rude", pos: "adj.", zh: "無禮的" },
-          { word: "noisy", pos: "adj.", zh: "吵鬧的" },
-          { word: "scared", pos: "adj.", zh: "害怕的" }
-        ],
-        enExp: "Using courteous words like 'please' and 'thank you' shows someone is 'polite.'",
-        zhExp: "常說「請」和「謝謝」是「有禮貌的（polite）」表現。"
-      },
-      {
-        id: "t08", topic: "travel", topicLabel: "旅遊、文化與社會",
-        sentence: "The waiter handed us the _________ so we could choose what we wanted to eat and drink.",
-        translation: "服務生遞給我們菜單，讓我們可以選擇想吃和想喝的東西。",
-        correct: "menu",
-        options: [
-          { word: "menu", pos: "n.", zh: "菜單" },
-          { word: "bill", pos: "n.", zh: "帳單" },
-          { word: "map", pos: "n.", zh: "地圖" },
-          { word: "stamp", pos: "n.", zh: "郵票" }
-        ],
-        enExp: "A 'menu' lists dishes and drinks available at a restaurant.",
-        zhExp: "在餐廳用來挑選食物和飲料的是「菜單（menu）」。"
-      },
-      {
-        id: "t09", topic: "travel", topicLabel: "旅遊、文化與社會",
-        sentence: "Before flying to Japan, make sure your _________ is valid and packed safely in your bag.",
-        translation: "飛往日本之前，請確保你的護照有效並妥善收在包包裡。",
-        correct: "passport",
-        options: [
-          { word: "passport", pos: "n.", zh: "護照" },
-          { word: "notebook", pos: "n.", zh: "筆記本" },
-          { word: "sandwich", pos: "n.", zh: "三明治" },
-          { word: "calendar", pos: "n.", zh: "日曆" }
-        ],
-        enExp: "A 'passport' is required for international air travel.",
-        zhExp: "出國搭飛機必備的證件是「護照（passport）」。"
-      },
-      {
-        id: "t10", topic: "travel", topicLabel: "旅遊、文化與社會",
-        sentence: "Tainan is _________ for its historical temples and delicious local snacks.",
-        translation: "台南以其歷史古蹟廟宇和美味的在地小吃而聞名。",
-        correct: "famous",
-        options: [
-          { word: "famous", pos: "adj.", zh: "有名的（be famous for 以……聞名）" },
-          { word: "afraid", pos: "adj.", zh: "害怕的" },
-          { word: "bored", pos: "adj.", zh: "無聊的" },
-          { word: "careless", pos: "adj.", zh: "粗心的" }
-        ],
-        enExp: "'Be famous for' means well known for special attractions or food.",
-        zhExp: "「be famous for（以……聞名）」為會考必考片語。"
-      },
-      {
-        id: "t11", topic: "travel", topicLabel: "旅遊、文化與社會",
-        sentence: "We bought two _________ at the theater entrance before the movie started.",
-        translation: "電影開始前，我們在戲院入口買了兩張票。",
-        correct: "tickets",
-        options: [
-          { word: "tickets", pos: "n.", zh: "票券" },
-          { word: "stamps", pos: "n.", zh: "郵票" },
-          { word: "menus", pos: "n.", zh: "菜單" },
-          { word: "towels", pos: "n.", zh: "毛巾" }
-        ],
-        enExp: "'Tickets' are needed to enter a movie theater.",
-        zhExp: "進電影院看電影需要購買「票券（tickets）」。"
-      },
-      {
-        id: "t12", topic: "travel", topicLabel: "旅遊、文化與社會",
-        sentence: "Look at the city _________ so we can find the fastest way from the train station to the museum.",
-        translation: "看看城市地圖，這樣我們就能找到從火車站到博物館最快的路線。",
-        correct: "map",
-        options: [
-          { word: "map", pos: "n.", zh: "地圖" },
-          { word: "cap", pos: "n.", zh: "帽子" },
-          { word: "cup", pos: "n.", zh: "杯子" },
-          { word: "lap", pos: "n.", zh: "大腿" }
-        ],
-        enExp: "A 'map' shows streets and routes between landmarks.",
-        zhExp: "尋找路線需要查看「地圖（map）」。"
-      },
-      {
-        id: "t13", topic: "travel", topicLabel: "旅遊、文化與社會",
-        sentence: "During the Dragon Boat Festival, people watch exciting boat _________ on the river.",
-        translation: "在端午節期間，人們在河邊觀看刺激的龍舟比賽。",
-        correct: "races",
-        options: [
-          { word: "races", pos: "n.", zh: "比賽；競賽" },
-          { word: "lessons", pos: "n.", zh: "課程" },
-          { word: "meals", pos: "n.", zh: "餐點" },
-          { word: "dreams", pos: "n.", zh: "夢想" }
-        ],
-        enExp: "Dragon boat 'races' are a traditional festival event.",
-        zhExp: "端午節的傳統水上競賽是划龍舟「比賽（races）」。"
-      },
-      {
-        id: "t14", topic: "travel", topicLabel: "旅遊、文化與社會",
-        sentence: "Always wear a _________ when you ride a scooter or bicycle to protect your head.",
-        translation: "騎機車或腳踏車時務必戴上安全帽以保護頭部。",
-        correct: "helmet",
-        options: [
-          { word: "helmet", pos: "n.", zh: "安全帽" },
-          { word: "scarf", pos: "n.", zh: "圍巾" },
-          { word: "glove", pos: "n.", zh: "手套" },
-          { word: "belt", pos: "n.", zh: "皮帶" }
-        ],
-        enExp: "A 'helmet' protects the rider's head on a scooter or bike.",
-        zhExp: "騎車時用來保護頭部的裝備是「安全帽（helmet）」。"
-      },
-      {
-        id: "t15", topic: "travel", topicLabel: "旅遊、文化與社會",
-        sentence: "Drivers must stop their cars when the traffic _________ turns red.",
-        translation: "當紅綠燈變成紅燈時，駕駛人必須停車。",
-        correct: "light",
-        options: [
-          { word: "light", pos: "n.", zh: "燈號（traffic light 紅綠燈）" },
-          { word: "bridge", pos: "n.", zh: "橋樑" },
-          { word: "market", pos: "n.", zh: "市場" },
-          { word: "station", pos: "n.", zh: "車站" }
-        ],
-        enExp: "A 'traffic light' controls vehicles with red, yellow, and green signals.",
-        zhExp: "「traffic light」意為「紅綠燈／交通號誌燈」。"
-      },
-      {
-        id: "t16", topic: "travel", topicLabel: "旅遊、文化與社會",
-        sentence: "This winter coat is too _________ for me; I don't have enough money to buy it right now.",
-        translation: "這件冬季外套對我來說太貴了；我現在沒有足夠的錢買它。",
-        correct: "expensive",
-        options: [
-          { word: "expensive", pos: "adj.", zh: "昂貴的" },
-          { word: "cheap", pos: "adj.", zh: "便宜的" },
-          { word: "light", pos: "adj.", zh: "輕的" },
-          { word: "fresh", pos: "adj.", zh: "新鮮的" }
-        ],
-        enExp: "Not having enough money shows the coat is too 'expensive.'",
-        zhExp: "由後句「沒有足夠的錢買」可知這件外套太「昂貴（expensive）」。"
-      },
-      {
-        id: "t17", topic: "travel", topicLabel: "旅遊、文化與社會",
-        sentence: "Many _________ from all over the world visit Taipei 101 and Taroko Gorge every year.",
-        translation: "每年有許多來自世界各地的觀光客造訪台北 101 和太魯閣峽谷。",
-        correct: "tourists",
-        options: [
-          { word: "tourists", pos: "n.", zh: "觀光客；遊客" },
-          { word: "dentists", pos: "n.", zh: "牙醫" },
-          { word: "farmers", pos: "n.", zh: "農夫" },
-          { word: "bakers", pos: "n.", zh: "麵包師傅" }
-        ],
-        enExp: "'Tourists' are travelers visiting famous landmarks.",
-        zhExp: "造訪著名景點的國內外旅客稱為「觀光客（tourists）」。"
-      },
-      {
-        id: "t18", topic: "travel", topicLabel: "旅遊、文化與社會",
-        sentence: "Cross the busy road only at the _________ so cars can see you clearly.",
-        translation: "請只在斑馬線／人行穿越道過馬路，這樣汽車才能清楚看到你。",
-        correct: "crosswalk",
-        options: [
-          { word: "crosswalk", pos: "n.", zh: "斑馬線；人行穿越道" },
-          { word: "hallway", pos: "n.", zh: "走廊" },
-          { word: "balcony", pos: "n.", zh: "陽台" },
-          { word: "kitchen", pos: "n.", zh: "廚房" }
-        ],
-        enExp: "A 'crosswalk' is the marked area for pedestrians to cross a street safely.",
-        zhExp: "供行人安全穿越馬路的標線區是「斑馬線（crosswalk）」。"
-      },
-      {
-        id: "t19", topic: "travel", topicLabel: "旅遊、文化與社會",
-        sentence: "English is an _________ language spoken by people across many different countries.",
-        translation: "英語是一種國際語言，許多不同國家的人們都使用它。",
-        correct: "international",
-        options: [
-          { word: "international", pos: "adj.", zh: "國際的" },
-          { word: "dangerous", pos: "adj.", zh: "危險的" },
-          { word: "delicious", pos: "adj.", zh: "美味的" },
-          { word: "careless", pos: "adj.", zh: "粗心的" }
-        ],
-        enExp: "'International' means shared among many nations.",
-        zhExp: "跨國界通用的語言稱為「國際（international）」語言。"
-      },
-      {
-        id: "t20", topic: "travel", topicLabel: "旅遊、文化與社會",
-        sentence: "You can save money if you _________ prices online before buying a new camera.",
-        translation: "如果你在買新相機前先在網路上比較價格，你可以省下不少錢。",
-        correct: "compare",
-        options: [
-          { word: "compare", pos: "v.", zh: "比較" },
-          { word: "repeat", pos: "v.", zh: "重複" },
-          { word: "repair", pos: "v.", zh: "修理" },
-          { word: "follow", pos: "v.", zh: "跟隨" }
-        ],
-        enExp: "'Compare prices' means checking several stores for the best price.",
-        zhExp: "「compare prices」意為「比價」，符合省錢購物的邏輯。"
-      },
-      {
-        id: "t21", topic: "travel", topicLabel: "旅遊、文化與社會",
-        sentence: "Even though the game was very close, both teams showed good sportsmanship and _________ each other.",
-        translation: "儘管比賽比分非常接近，兩隊都展現了良好的運動家精神並尊重彼此。",
-        correct: "respected",
-        options: [
-          { word: "respected", pos: "v.", zh: "尊重" },
-          { word: "punished", pos: "v.", zh: "懲罰" },
-          { word: "doubted", pos: "v.", zh: "懷疑" },
-          { word: "avoided", pos: "v.", zh: "避免" }
-        ],
-        enExp: "Sportsmanship involves showing respect ('respected') for opponents.",
-        zhExp: "運動家精神的核心在於「尊重（respected）」對手。"
-      },
-      {
-        id: "t22", topic: "travel", topicLabel: "旅遊、文化與社會",
-        sentence: "When Tom moved to a new city, he felt _________ at first until he made friends at school.",
-        translation: "當 Tom 搬到新城市時，起初他感到孤單，直到他在學校交到了朋友。",
-        correct: "lonely",
-        options: [
-          { word: "lonely", pos: "adj.", zh: "孤單的；寂寞的" },
-          { word: "proud", pos: "adj.", zh: "驕傲的" },
-          { word: "polite", pos: "adj.", zh: "有禮貌的" },
-          { word: "brave", pos: "adj.", zh: "勇敢的" }
-        ],
-        enExp: "'Lonely' describes feeling sad without friends around yet.",
-        zhExp: "剛搬到新環境還沒交到朋友時會感到「孤單（lonely）」。"
-      },
-      {
-        id: "t23", topic: "travel", topicLabel: "旅遊、文化與社會",
-        sentence: "A true friend will always _________ you and cheer you up during hard times.",
-        translation: "真正的朋友會在你經歷困難時期時永遠支持你並為你打氣。",
-        correct: "support",
-        options: [
-          { word: "support", pos: "v.", zh: "支持" },
-          { word: "laugh", pos: "v.", zh: "嘲笑" },
-          { word: "leave", pos: "v.", zh: "離開" },
-          { word: "cheat", pos: "v.", zh: "欺騙" }
-        ],
-        enExp: "'Support' means standing by and encouraging a friend.",
-        zhExp: "真正的朋友在困難時會「支持（support）」並鼓勵你。"
-      },
-      {
-        id: "t24", topic: "travel", topicLabel: "旅遊、文化與社會",
-        sentence: "How would you like to _________ for your groceries—in cash or by credit card?",
-        translation: "請問您的日用品要如何付款——付現還是刷卡？",
-        correct: "pay",
-        options: [
-          { word: "pay", pos: "v.", zh: "付款" },
-          { word: "cost", pos: "v.", zh: "花費（主詞為物）" },
-          { word: "take", pos: "v.", zh: "花費時間" },
-          { word: "sell", pos: "v.", zh: "販賣" }
-        ],
-        enExp: "'Pay for' is used when a person gives money for goods.",
-        zhExp: "人做主詞且後方有「for + 物品」以及付款方式時，必須用「pay」。"
-      },
-      {
-        id: "t25", topic: "travel", topicLabel: "旅遊、文化與社會",
-        sentence: "The museum is _________ on Mondays, so we should visit it on Tuesday morning instead.",
-        translation: "博物館每週一休館，所以我們應該改在週二早上參觀。",
-        correct: "closed",
-        options: [
-          { word: "closed", pos: "adj.", zh: "關閉的；休館的" },
-          { word: "open", pos: "adj.", zh: "開放的" },
-          { word: "fresh", pos: "adj.", zh: "新鮮的" },
-          { word: "sweet", pos: "adj.", zh: "甜的" }
-        ],
-        enExp: "If a museum is 'closed' on Mondays, visitors must go another day.",
-        zhExp: "因為週一「休館（closed）」，所以才需要改到週二參觀。"
-      },
-      {
-        id: "t26", topic: "travel", topicLabel: "旅遊、文化與社會",
-        sentence: "Many young people work as _________ at animal shelters on weekends to help stray dogs.",
-        translation: "許多年輕人週末在動物收容所擔任志工，幫助流浪狗。",
-        correct: "volunteers",
-        options: [
-          { word: "volunteers", pos: "n.", zh: "志工；義工" },
-          { word: "passengers", pos: "n.", zh: "乘客" },
-          { word: "customers", pos: "n.", zh: "顧客" },
-          { word: "strangers", pos: "n.", zh: "陌生人" }
-        ],
-        enExp: "'Volunteers' give their time freely to help community causes.",
-        zhExp: "無償奉獻時間照顧流浪動物的人稱為「志工（volunteers）」。"
-      },
-      {
-        id: "t27", topic: "travel", topicLabel: "旅遊、文化與社會",
-        sentence: "Please fasten your seat _________ before the airplane takes off.",
-        translation: "飛機起飛前請繫好您的安全帶。",
-        correct: "belt",
-        options: [
-          { word: "belt", pos: "n.", zh: "安全帶（seat belt）" },
-          { word: "hat", pos: "n.", zh: "帽子" },
-          { word: "ring", pos: "n.", zh: "戒指" },
-          { word: "tie", pos: "n.", zh: "領帶" }
-        ],
-        enExp: "'Fasten your seat belt' is a standard airplane safety rule.",
-        zhExp: "「seat belt」意為「安全帶」，搭飛機起降時必須繫好。"
-      },
-      {
-        id: "t28", topic: "travel", topicLabel: "旅遊、文化與社會",
-        sentence: "The night market is a great place to experience Taiwanese food and local _________.",
-        translation: "夜市是體驗台灣美食與在地文化的好地方。",
-        correct: "culture",
-        options: [
-          { word: "culture", pos: "n.", zh: "文化" },
-          { word: "homework", pos: "n.", zh: "功課" },
-          { word: "medicine", pos: "n.", zh: "藥物" },
-          { word: "furniture", pos: "n.", zh: "家具" }
-        ],
-        enExp: "'Local culture' refers to the traditions and lifestyle of a community.",
-        zhExp: "夜市能體驗美食與在地「文化（culture）」。"
-      },
-      {
-        id: "t29", topic: "travel", topicLabel: "旅遊、文化與社會",
-        sentence: "We took a _________ across the harbor to visit the small island.",
-        translation: "我們搭乘渡輪橫越海港去參觀那座小島。",
-        correct: "ferry",
-        options: [
-          { word: "ferry", pos: "n.", zh: "渡輪" },
-          { word: "subway", pos: "n.", zh: "地鐵" },
-          { word: "truck", pos: "n.", zh: "卡車" },
-          { word: "scooter", pos: "n.", zh: "機車" }
-        ],
-        enExp: "A 'ferry' carries passengers across water to an island.",
-        zhExp: "橫越海港前往小島的水上交通工具是「渡輪（ferry）」。"
-      },
-      {
-        id: "t30", topic: "travel", topicLabel: "旅遊、文化與社會",
-        sentence: "This medium-sized T-shirt is too tight for me; do you have it in a _________ size?",
-        translation: "這件中號 T 恤對我來說太緊了；你們有大一號的尺寸嗎？",
-        correct: "larger",
-        options: [
-          { word: "larger", pos: "adj.", zh: "更大的" },
-          { word: "smaller", pos: "adj.", zh: "更小的" },
-          { word: "shorter", pos: "adj.", zh: "更短的" },
-          { word: "thinner", pos: "adj.", zh: "更薄的" }
-        ],
-        enExp: "When a shirt is 'too tight,' the shopper asks for a 'larger' size.",
-        zhExp: "衣服「太緊（too tight）」時需要換「更大（larger）」的尺寸。"
-      }
-    ];
-
-    // =========================================================================
-    // 2. STATE & STORAGE KEYS
-    // =========================================================================
-    const SEEN_STORAGE_KEY = "cap_vocab_seen_ids_v2";
-    const MISTAKES_STORAGE_KEY = "cap_vocab_mistakes_v2";
-    const AI_KEY_STORAGE_KEY = "cap_vocab_gemini_api_key_v2";
+    const VOCAB_BANK = [{"id": "v01", "cat": "daily", "word": "schedule", "pos": "n./v.", "zh": "行程表；安排時間", "cefr": "A2", "en": "Please check your train ______ carefully so you do not miss the morning departure.", "zh_s": "請仔細查看你的火車時刻表，以免錯過早班發車。", "opts": ["schedule", "weather", "pocket", "drawer"], "ans": 0, "exp_en": "'Schedule' means a timetable or plan of events. A train timetable matches the context of catching a departure.", "exp_zh": "schedule 指「行程表、時刻表」，搭配火車發車時間最符合句意。"}, {"id": "v02", "cat": "daily", "word": "habit", "pos": "n.", "zh": "習慣", "cefr": "A2", "en": "Reading English news for ten minutes every morning is a helpful ______ for building vocabulary.", "zh_s": "每天早上讀十分鐘英文新聞是累積字彙的好習慣。", "opts": ["ticket", "habit", "bridge", "season"], "ans": 1, "exp_en": "'Habit' refers to a regular routine or behavior practiced repeatedly over time.", "exp_zh": "habit 意為「習慣」，指規律重複的日常行為。"}, {"id": "v03", "cat": "daily", "word": "prepare", "pos": "v.", "zh": "準備", "cefr": "A2", "en": "Students need to ______ their school bags the night before so they are not in a rush at dawn.", "zh_s": "學生需要在前天晚上準備好書包，這樣清晨才不會匆忙。", "opts": ["borrow", "hide", "prepare", "collect"], "ans": 2, "exp_en": "'Prepare' means to get things ready in advance for an event or morning routine.", "exp_zh": "prepare 意思是「準備」，指事先把物品或事情安排妥當。"}, {"id": "v04", "cat": "daily", "word": "remind", "pos": "v.", "zh": "提醒", "cefr": "A2", "en": "Could you ______ me to bring my umbrella when we leave the classroom this afternoon?", "zh_s": "今天下午離開教室時，你能提醒我帶雨傘嗎？", "opts": ["fold", "pour", "plant", "remind"], "ans": 3, "exp_en": "'Remind' means to help someone remember to do something ('remind someone to + V').", "exp_zh": "remind 表示「提醒」，常用結構為 remind + 受詞 + to + 原形動詞。"}, {"id": "v05", "cat": "daily", "word": "convenient", "pos": "adj.", "zh": "方便的", "cefr": "B1", "en": "Living near the MRT station makes commuting to junior high school much more ______.", "zh_s": "住在捷運站附近讓國中通勤變得方便許多。", "opts": ["convenient", "empty", "bitter", "noisy"], "ans": 0, "exp_en": "'Convenient' describes something easy, useful, or suitable for one's daily travel or schedule.", "exp_zh": "convenient 意為「方便的」，符合靠近捷運站通勤便利的語境。"}, {"id": "v06", "cat": "daily", "word": "afford", "pos": "v.", "zh": "負擔得起", "cefr": "B1", "en": "Kevin saved pocket money for three months before he could ______ the new dictionary.", "zh_s": "Kevin 存了三個月的零用錢，才買得起那本新字典。", "opts": ["lend", "afford", "spill", "repair"], "ans": 1, "exp_en": "'Afford' means having enough money or time to buy or do something (often with can/could/able to).", "exp_zh": "afford 指「負擔得起」，常與 can / could 連用表示有能力支付。"}, {"id": "v07", "cat": "daily", "word": "delay", "pos": "n./v.", "zh": "延誤；耽擱", "cefr": "B1", "en": "Because of heavy rain on the highway, there was a twenty-minute ______ in the bus arrival.", "zh_s": "因為高速公路下大雨，公車抵達延誤了二十分鐘。", "opts": ["prize", "lesson", "delay", "mirror"], "ans": 2, "exp_en": "'Delay' means being late or held up longer than planned due to an obstacle like bad weather.", "exp_zh": "delay 意為「延誤、耽擱」，符合大雨造成公車晚到的情境。"}, {"id": "v08", "cat": "daily", "word": "chore", "pos": "n.", "zh": "家務事", "cefr": "A2", "en": "Washing the dishes after dinner is one of the daily ______ I share with my younger brother.", "zh_s": "晚餐後洗碗是我與弟弟分擔的日常家務之一。", "opts": ["guests", "presents", "coins", "chores"], "ans": 3, "exp_en": "'Chores' are routine household tasks such as washing dishes, sweeping, or taking out the trash.", "exp_zh": "chore 指「日常家務」，洗碗屬於典型的家庭家務工作。"}, {"id": "v09", "cat": "daily", "word": "spare", "pos": "adj./v.", "zh": "空閒的；抽出", "cefr": "B1", "en": "In my ______ time on Sundays, I enjoy drawing comics and listening to English podcasts.", "zh_s": "星期天有空的時候，我喜歡畫漫畫和聽英文播客。", "opts": ["spare", "heavy", "sour", "narrow"], "ans": 0, "exp_en": "'Spare' (time) means free, extra, or unused time available for hobbies or rest.", "exp_zh": "spare time 指「空閒時間」，符合週末休閒興趣的語意。"}, {"id": "v10", "cat": "daily", "word": "waste", "pos": "v./n.", "zh": "浪費", "cefr": "A2", "en": "Leaving the air conditioner on when nobody is in the room is a big ______ of electricity.", "zh_s": "房間沒人卻開著冷氣是非常浪費電的行為。", "opts": ["habit", "waste", "choice", "corner"], "ans": 1, "exp_en": "'Waste' (of electricity/time/money) means using something carelessly without good value.", "exp_zh": "a waste of... 表示「……的浪費」，符合沒人仍開冷氣的語境。"}, {"id": "v11", "cat": "daily", "word": "necessary", "pos": "adj.", "zh": "必要的", "cefr": "A2", "en": "Bringing a water bottle and a hat is ______ when you join an outdoor hiking trip.", "zh_s": "參加戶外健行活動時，攜帶水壺和帽子是有必要的。", "opts": ["polite", "lazy", "necessary", "afraid"], "ans": 2, "exp_en": "'Necessary' means needed or required in order to achieve something or stay prepared.", "exp_zh": "necessary 意為「必要的」，戶外健行帶水與帽子是必需的。"}, {"id": "v12", "cat": "daily", "word": "pack", "pos": "v.", "zh": "打包；收拾", "cefr": "A2", "en": "Don't forget to ______ a warm jacket in your suitcase because the mountains get chilly at night.", "zh_s": "別忘了在行李箱裡打包一件保暖外套，因為山區晚上會變涼。", "opts": ["count", "spell", "dig", "pack"], "ans": 3, "exp_en": "'Pack' means putting clothes or items into a bag or suitcase for a trip.", "exp_zh": "pack 指「打包、裝箱」，指把外套放進行李箱。"}, {"id": "v13", "cat": "school", "word": "improve", "pos": "v.", "zh": "改善；增進", "cefr": "A2", "en": "Practicing listening tests every week helped Mia ______ her English score before the exam.", "zh_s": "每週練習聽力測驗幫助 Mia 在考前提升了英文成績。", "opts": ["improve", "lose", "borrow", "hide"], "ans": 0, "exp_en": "'Improve' means to become or make something better in quality or skill level.", "exp_zh": "improve 意為「改善、增進」，符合練習後成績進步的意思。"}, {"id": "v14", "cat": "school", "word": "explain", "pos": "v.", "zh": "解釋；說明", "cefr": "A2", "en": "The math teacher stayed after class to ______ how to solve the difficult word problem.", "zh_s": "數學老師下課後留下來解釋如何解這道難題。", "opts": ["forget", "explain", "cross", "lift"], "ans": 1, "exp_en": "'Explain' means to make an idea, rule, or problem clear and easy to understand.", "exp_zh": "explain 指「解釋、說明」，老師幫學生講解難題最貼切。"}, {"id": "v15", "cat": "school", "word": "mistake", "pos": "n.", "zh": "錯誤", "cefr": "A2", "en": "Carefully checking your answer sheet before handing it in helps you catch careless ______.", "zh_s": "交卷前仔細檢查答案卡能幫你抓出粗心的錯誤。", "opts": ["prizes", "lessons", "mistakes", "seasons"], "ans": 2, "exp_en": "'Mistakes' are errors or incorrect choices made by accident.", "exp_zh": "mistake 指「錯誤」，考前檢查能避免粗心寫錯。"}, {"id": "v16", "cat": "school", "word": "subject", "pos": "n.", "zh": "科目；主題", "cefr": "A2", "en": "Science is Amy's favorite ______ because she loves doing experiments in the lab.", "zh_s": "自然是 Amy 最喜歡的科目，因為她喜歡在實驗室做實驗。", "opts": ["weather", "pocket", "drawer", "subject"], "ans": 3, "exp_en": "'Subject' in a school context means an area of study such as English, math, or science.", "exp_zh": "subject 在學校語境中指「科目」，自然是一門學科。"}, {"id": "v17", "cat": "school", "word": "concentrate", "pos": "v.", "zh": "專心；集中注意力", "cefr": "B1", "en": "Turn off your phone notifications so you can ______ on finishing your reading passage.", "zh_s": "關掉手機通知，這樣你才能專心完成閱讀測驗。", "opts": ["concentrate", "borrow", "spill", "fold"], "ans": 0, "exp_en": "'Concentrate (on)' means to focus all your attention and mental effort on one task.", "exp_zh": "concentrate on 表示「專心於……」，關掉通知有助專注做題。"}, {"id": "v18", "cat": "school", "word": "review", "pos": "v./n.", "zh": "複習；檢討", "cefr": "A2", "en": "Going over your mistake notebook every weekend is an effective way to ______ key grammar.", "zh_s": "每週末複習錯題本是溫習重點文法的有效方法。", "opts": ["pour", "review", "plant", "dig"], "ans": 1, "exp_en": "'Review' means to study or look over previously learned material again to remember it well.", "exp_zh": "review 意為「複習、溫習」，複習錯題能鞏固文法觀念。"}, {"id": "v19", "cat": "school", "word": "project", "pos": "n.", "zh": "專題報告；計畫", "cefr": "A2", "en": "Our group worked together for two weeks to finish a poster ______ about renewable energy.", "zh_s": "我們這組花了兩週合作完成一份關於再生能源的海報專題。", "opts": ["ticket", "bridge", "project", "mirror"], "ans": 2, "exp_en": "'Project' refers to a planned piece of research or school assignment completed over time.", "exp_zh": "project 指「專題報告、計畫」，指小組完成的專題作業。"}, {"id": "v20", "cat": "school", "word": "absent", "pos": "adj.", "zh": "缺席的", "cefr": "A2", "en": "Daniel was ______ from school yesterday because he had a high fever and needed rest.", "zh_s": "Daniel 昨天因為發高燒需要休息而請假缺席。", "opts": ["polite", "noisy", "empty", "absent"], "ans": 3, "exp_en": "'Absent (from)' means not present at a place where one is expected to be, such as school.", "exp_zh": "be absent from 表示「缺席」，發燒生病所以沒去上學。"}, {"id": "v21", "cat": "school", "word": "succeed", "pos": "v.", "zh": "成功", "cefr": "B1", "en": "If you keep practicing step by step and never give up, you will ______ in reaching your goal.", "zh_s": "如果你一步步持續練習且不放棄，你就會成功達成目標。", "opts": ["succeed", "borrow", "hide", "fold"], "ans": 0, "exp_en": "'Succeed (in)' means achieving a desired result or goal through effort.", "exp_zh": "succeed in 表示「在……方面成功」，堅持努力就能達成目標。"}, {"id": "v22", "cat": "school", "word": "encourage", "pos": "v.", "zh": "鼓勵", "cefr": "B1", "en": "Our homeroom teacher always speaks kindly to ______ shy students to answer in English.", "zh_s": "我們的班導師總是親切地鼓勵害羞的同學用英文回答。", "opts": ["spill", "encourage", "count", "spell"], "ans": 1, "exp_en": "'Encourage' means giving someone confidence, support, or hope to try something.", "exp_zh": "encourage 意為「鼓勵」，老師給予信心讓害羞學生敢開口。"}, {"id": "v23", "cat": "school", "word": "memorize", "pos": "v.", "zh": "熟記；背誦", "cefr": "B1", "en": "Instead of trying to ______ every word blindly, learn how words are used in real sentences.", "zh_s": "與其死記硬背每個單字，不如學習單字在真實句子中的用法。", "opts": ["pour", "plant", "memorize", "dig"], "ans": 2, "exp_en": "'Memorize' means committing facts, vocabulary, or lines to memory.", "exp_zh": "memorize 指「熟記、背誦」，對應句中死記單字的意思。"}, {"id": "v24", "cat": "school", "word": "curious", "pos": "adj.", "zh": "好奇的", "cefr": "A2", "en": "Children are naturally ______ about how stars shine and how airplanes stay in the sky.", "zh_s": "孩子天生對星星如何發光以及飛機如何停留在空中感到好奇。", "opts": ["lazy", "afraid", "bitter", "curious"], "ans": 3, "exp_en": "'Curious (about)' means eager to know or learn more about something interesting.", "exp_zh": "curious 意為「好奇的」，對未知事物有求知與探索的好奇心。"}, {"id": "v25", "cat": "nature", "word": "protect", "pos": "v.", "zh": "保護", "cefr": "A2", "en": "We should bring reusable shopping bags to ______ sea turtles from swallowing plastic waste.", "zh_s": "我們應該攜帶可重複使用的購物袋，以保護海龜免於誤食塑膠廢棄物。", "opts": ["protect", "borrow", "hide", "fold"], "ans": 0, "exp_en": "'Protect (from)' means keeping someone or something safe from harm, danger, or damage.", "exp_zh": "protect... from... 指「保護……免受……傷害」，符合環保愛護海龜的語境。"}, {"id": "v26", "cat": "nature", "word": "pollution", "pos": "n.", "zh": "污染", "cefr": "A2", "en": "Riding bicycles and taking public transit help reduce air ______ in busy cities.", "zh_s": "騎腳踏車與搭乘大眾運輸有助於減少繁忙城市的空氣污染。", "opts": ["ticket", "pollution", "bridge", "pocket"], "ans": 1, "exp_en": "'Pollution' refers to harmful substances or gases introduced into the air, water, or land.", "exp_zh": "pollution 意為「污染」，air pollution 即「空氣污染」。"}, {"id": "v27", "cat": "nature", "word": "climate", "pos": "n.", "zh": "氣候", "cefr": "B1", "en": "Extreme weather events are becoming more common as global ______ changes over time.", "zh_s": "隨著全球氣候隨時間改變，極端天氣事件變得更加常見。", "opts": ["drawer", "season", "climate", "mirror"], "ans": 2, "exp_en": "'Climate' refers to the long-term weather patterns of a region or the Earth as a whole.", "exp_zh": "climate 指「氣候」，global climate change 為「全球氣候變遷」。"}, {"id": "v28", "cat": "nature", "word": "recycle", "pos": "v.", "zh": "回收再利用", "cefr": "A2", "en": "Please wash empty glass bottles and plastic containers before you ______ them.", "zh_s": "在回收空玻璃瓶和塑膠容器之前，請先將它們清洗乾淨。", "opts": ["spill", "count", "spell", "recycle"], "ans": 3, "exp_en": "'Recycle' means processing used materials so they can be made into new products.", "exp_zh": "recycle 意為「回收」，指將玻璃瓶、塑膠容器分類回收。"}, {"id": "v29", "cat": "nature", "word": "environment", "pos": "n.", "zh": "環境", "cefr": "A2", "en": "Picking up litter along the beach keeps the coastal ______ clean for both people and wildlife.", "zh_s": "沿著海灘撿垃圾能讓海岸環境對人類與野生動物都保持乾淨。", "opts": ["environment", "prize", "lesson", "guest"], "ans": 0, "exp_en": "'Environment' means the natural surroundings and conditions in which living things exist.", "exp_zh": "environment 指「環境」，保持海岸環境清潔最符合句意。"}, {"id": "v30", "cat": "nature", "word": "resource", "pos": "n.", "zh": "資源", "cefr": "B1", "en": "Fresh water is a precious natural ______ that we must use wisely every day.", "zh_s": "淡水是珍貴的自然資源，我們每天都必須明智地使用。", "opts": ["coin", "resource", "present", "chore"], "ans": 1, "exp_en": "'Resource' means a supply of something useful, such as water, forests, or energy.", "exp_zh": "resource 意為「資源」，natural resource 即「自然資源」。"}, {"id": "v31", "cat": "nature", "word": "flood", "pos": "n./v.", "zh": "洪水；淹水", "cefr": "B1", "en": "After two days of heavy rain, the low streets near the river suffered a sudden ______.", "zh_s": "連續兩天大雨後，靠近河邊的低窪街道遭遇突如其來的淹水。", "opts": ["weather", "habit", "flood", "season"], "ans": 2, "exp_en": "'Flood' means an overflow of water that covers land that is usually dry.", "exp_zh": "flood 指「洪水、淹水」，大雨過後低窪地區容易淹水。"}, {"id": "v32", "cat": "nature", "word": "survive", "pos": "v.", "zh": "生存；存活", "cefr": "B1", "en": "Cactuses have thick stems that store water so they can ______ in dry desert areas.", "zh_s": "仙人掌有能儲存水分的肥厚莖部，因此能在乾燥的沙漠地區存活。", "opts": ["borrow", "hide", "fold", "survive"], "ans": 3, "exp_en": "'Survive' means continuing to live or exist despite difficult conditions.", "exp_zh": "survive 意為「生存、存活」，仙人掌靠儲水在沙漠中生存。"}, {"id": "v33", "cat": "nature", "word": "wildlife", "pos": "n.", "zh": "野生動物", "cefr": "B1", "en": "National parks help preserve forests and protect local ______ from losing their homes.", "zh_s": "國家公園有助於保存森林，並保護當地野生動物免於失去棲息地。", "opts": ["wildlife", "ticket", "pocket", "drawer"], "ans": 0, "exp_en": "'Wildlife' refers to wild animals and plants living in their natural habitats.", "exp_zh": "wildlife 指「野生動物」，國家公園能保護野生動物棲地。"}, {"id": "v34", "cat": "nature", "word": "temperature", "pos": "n.", "zh": "溫度", "cefr": "A2", "en": "The weather forecast says the ______ will drop by eight degrees tonight.", "zh_s": "氣象預報說今晚氣溫將會下降八度。", "opts": ["bridge", "temperature", "mirror", "prize"], "ans": 1, "exp_en": "'Temperature' is the measure of how hot or cold something is, measured in degrees.", "exp_zh": "temperature 意為「溫度」，氣溫下降八度最合理。"}, {"id": "v35", "cat": "nature", "word": "harmful", "pos": "adj.", "zh": "有害的", "cefr": "B1", "en": "Breathing in smoke from burning trash is ______ to your lungs and overall health.", "zh_s": "吸入燃燒垃圾產生的煙霧對肺部與整體健康是有害的。", "opts": ["polite", "lazy", "harmful", "empty"], "ans": 2, "exp_en": "'Harmful (to)' means causing damage, injury, or bad effects to health or nature.", "exp_zh": "be harmful to 表示「對……有害」，吸煙霧傷肺是有害的。"}, {"id": "v36", "cat": "nature", "word": "energy", "pos": "n.", "zh": "能源；精力", "cefr": "A2", "en": "Solar panels turn sunlight into clean ______ that can power homes and schools.", "zh_s": "太陽能板能將陽光轉化為乾淨能源，為住家與學校供電。", "opts": ["guest", "coin", "present", "energy"], "ans": 3, "exp_en": "'Energy' in this context means power derived from physical or chemical resources like sunlight.", "exp_zh": "clean energy 指「乾淨能源」，太陽能發電屬於潔淨能源。"}, {"id": "v37", "cat": "health", "word": "exhausted", "pos": "adj.", "zh": "筋疲力盡的", "cefr": "B1", "en": "After hiking up the mountain trail for four hours, everyone felt completely ______.", "zh_s": "在山徑上走了四個小時後，每個人都感到筋疲力盡。", "opts": ["exhausted", "polite", "empty", "bitter"], "ans": 0, "exp_en": "'Exhausted' means extremely tired with almost no energy left.", "exp_zh": "exhausted 意為「筋疲力盡的」，爬山四小時後非常疲憊。"}, {"id": "v38", "cat": "health", "word": "symptom", "pos": "n.", "zh": "症狀", "cefr": "B1", "en": "A sore throat and a mild fever were the first ______ she noticed before catching a cold.", "zh_s": "喉嚨痛和輕微發燒是她在感冒前注意到的最初症狀。", "opts": ["tickets", "symptoms", "bridges", "pockets"], "ans": 1, "exp_en": "'Symptoms' are physical signs or feelings that indicate an illness or health condition.", "exp_zh": "symptom 指「症狀」，喉嚨痛、發燒是感冒的症狀。"}, {"id": "v39", "cat": "health", "word": "recover", "pos": "v.", "zh": "康復；恢復", "cefr": "B1", "en": "With enough sleep and healthy meals, Tom ______ from his sprained ankle in two weeks.", "zh_s": "靠著充足睡眠與健康飲食，Tom 的腳踝扭傷在兩週內就康復了。", "opts": ["borrows", "hides", "recovers", "folds"], "ans": 2, "exp_en": "'Recover (from)' means getting well again after an illness, injury, or difficult period.", "exp_zh": "recover from 表示「從……康復/恢復」，扭傷後逐漸好轉。"}, {"id": "v40", "cat": "health", "word": "nervous", "pos": "adj.", "zh": "緊張的", "cefr": "A2", "en": "Taking deep breaths helps calm your mind when you feel ______ before a big test.", "zh_s": "在大考前感到緊張時，深呼吸有助於讓心情平靜下來。", "opts": ["noisy", "sour", "narrow", "nervous"], "ans": 3, "exp_en": "'Nervous' means worried, anxious, or uneasy about something that is about to happen.", "exp_zh": "nervous 意為「緊張的」，考前容易緊張，深呼吸可緩解。"}, {"id": "v41", "cat": "health", "word": "balanced", "pos": "adj.", "zh": "均衡的", "cefr": "A2", "en": "Eating a ______ diet with vegetables, protein, and whole grains keeps your body strong.", "zh_s": "攝取包含蔬菜、蛋白質與全穀物的均衡飲食能讓身體強健。", "opts": ["balanced", "lazy", "afraid", "empty"], "ans": 0, "exp_en": "'Balanced' (diet) means containing proper amounts of different healthy foods.", "exp_zh": "a balanced diet 指「均衡飲食」，搭配各類營養食物最健康。"}, {"id": "v42", "cat": "health", "word": "ache", "pos": "n./v.", "zh": "疼痛；隱隱作痛", "cefr": "A2", "en": "Staring at a bright screen for hours without a break can give you a bad head______.", "zh_s": "盯著明亮螢幕好幾個小時不休息，可能會讓你頭痛。", "opts": ["habit", "ache", "season", "drawer"], "ans": 1, "exp_en": "'Ache' (as in headache, stomachache, or backache) refers to a continuous dull pain.", "exp_zh": "ache 指「持續疼痛」，headache 即「頭痛」。"}, {"id": "v43", "cat": "health", "word": "anxious", "pos": "adj.", "zh": "焦慮的；擔心的", "cefr": "B1", "en": "Parents often feel ______ when their children walk home alone late in the evening.", "zh_s": "孩子傍晚獨自走回家時，父母常會感到焦慮擔心。", "opts": ["bitter", "noisy", "anxious", "narrow"], "ans": 2, "exp_en": "'Anxious' means feeling worried or uneasy about what might happen.", "exp_zh": "anxious 意為「焦慮的、擔心的」，符合父母擔心的情境。"}, {"id": "v44", "cat": "health", "word": "prevent", "pos": "v.", "zh": "預防；防止", "cefr": "B1", "en": "Washing your hands with soap is a simple way to ______ many illnesses from spreading.", "zh_s": "用肥皂洗手是防止許多疾病傳播的簡單方法。", "opts": ["pour", "plant", "dig", "prevent"], "ans": 3, "exp_en": "'Prevent' means stopping something bad, such as a disease or accident, from happening.", "exp_zh": "prevent 意為「預防、阻止」，洗手能預防疾病傳播。"}, {"id": "v45", "cat": "health", "word": "relieved", "pos": "adj.", "zh": "感到寬慰的；放心的", "cefr": "B1", "en": "Everyone felt ______ when the lost puppy was found safe near the park entrance.", "zh_s": "在公園入口附近平安找到走失的小狗時，大家都感到寬慰。", "opts": ["relieved", "sour", "lazy", "afraid"], "ans": 0, "exp_en": "'Relieved' means feeling happy and relaxed because worry or danger has ended.", "exp_zh": "relieved 意為「如釋重負的、寬慰的」，找到走失小狗就安心了。"}, {"id": "v46", "cat": "health", "word": "injury", "pos": "n.", "zh": "傷害；傷口", "cefr": "B1", "en": "Wearing a helmet while riding a scooter can lower the risk of serious head ______.", "zh_s": "騎機車戴安全帽能降低頭部受到嚴重傷害的風險。", "opts": ["ticket", "injury", "bridge", "pocket"], "ans": 1, "exp_en": "'Injury' means physical harm or damage done to a person's body.", "exp_zh": "injury 意為「傷害、傷口」，戴安全帽可降低頭部受傷風險。"}, {"id": "v47", "cat": "health", "word": "fresh", "pos": "adj.", "zh": "新鮮的；清新的", "cefr": "A2", "en": "Opening the window in the morning lets ______ air into the bedroom.", "zh_s": "早上開窗能讓新鮮空氣進入臥室。", "opts": ["bitter", "noisy", "empty", "fresh"], "ans": 3, "exp_en": "'Fresh' (air/food/water) means clean, cool, and not stale or old.", "exp_zh": "fresh air 指「新鮮空氣」，早起開窗通風最自然。"}, {"id": "v48", "cat": "health", "word": "relax", "pos": "v.", "zh": "放鬆；休息", "cefr": "A2", "en": "Listening to soft music after a long study day helps me ______ before going to sleep.", "zh_s": "在漫長的讀書日後聽輕柔音樂，能讓我在睡前放鬆身心。", "opts": ["spills", "counts", "spells", "relaxes"], "ans": 2, "exp_en": "'Relax' means becoming less tense, anxious, or tired.", "exp_zh": "relax 意為「放鬆」，睡前聽輕柔音樂有助放鬆。"}, {"id": "v49", "cat": "society", "word": "volunteer", "pos": "n./v.", "zh": "志工；自願做", "cefr": "A2", "en": "Many junior high students ______ at the community library every Saturday afternoon.", "zh_s": "許多國中生每個星期六下午都在社區圖書館當志工／自願服務。", "opts": ["volunteer", "borrow", "hide", "fold"], "ans": 0, "exp_en": "'Volunteer' means offering time and help freely without expecting payment.", "exp_zh": "volunteer 意為「自願做、當志工」，指無償提供協助與服務。"}, {"id": "v50", "cat": "society", "word": "polite", "pos": "adj.", "zh": "有禮貌的", "cefr": "A2", "en": "It is ______ to say 'thank you' and 'excuse me' when asking strangers for directions.", "zh_s": "向陌生人問路時說「謝謝」和「不好意思」是有禮貌的。", "opts": ["narrow", "polite", "sour", "lazy"], "ans": 1, "exp_en": "'Polite' describes behavior that shows respect and good manners toward others.", "exp_zh": "polite 意為「有禮貌的」，問路時道謝與致歉是有禮貌的表現。"}, {"id": "v51", "cat": "society", "word": "announce", "pos": "v.", "zh": "宣布；廣播", "cefr": "B1", "en": "The principal will ______ the winner of the speech contest during morning assembly.", "zh_s": "校長將在朝會時宣布演講比賽的得獎者。", "opts": ["pour", "plant", "announce", "dig"], "ans": 2, "exp_en": "'Announce' means making a public or official statement about news or results.", "exp_zh": "announce 指「宣布、宣告」，朝會宣布比賽結果最恰當。"}, {"id": "v52", "cat": "society", "word": "neighbor", "pos": "n.", "zh": "鄰居", "cefr": "A2", "en": "Our friendly ______ next door helped water our plants while we were away on vacation.", "zh_s": "我們隔壁友善的鄰居在我們外出度假時幫忙澆花。", "opts": ["ticket", "bridge", "pocket", "neighbor"], "ans": 3, "exp_en": "'Neighbor' means someone who lives next door to or near you.", "exp_zh": "neighbor 意為「鄰居」，隔壁鄰居幫忙照顧植物。"}, {"id": "v53", "cat": "society", "word": "cooperation", "pos": "n.", "zh": "合作；配合", "cefr": "B1", "en": "Winning the relay race required teamwork and close ______ among all four runners.", "zh_s": "贏得接力賽需要團隊合作以及四位跑者之間的密切配合。", "opts": ["cooperation", "drawer", "season", "mirror"], "ans": 0, "exp_en": "'Cooperation' means working together toward a shared goal.", "exp_zh": "cooperation 指「合作、配合」，接力賽需要隊友彼此合作。"}, {"id": "v54", "cat": "society", "word": "apologize", "pos": "v.", "zh": "道歉", "cefr": "B1", "en": "Leo felt sorry for stepping on his classmate's foot and quickly ______.", "zh_s": "Leo 因為踩到同學的腳感到抱歉，立刻道了歉。", "opts": ["spilled", "apologized", "counted", "spelled"], "ans": 1, "exp_en": "'Apologize' means saying sorry for doing something wrong or causing trouble.", "exp_zh": "apologize 意為「道歉」，踩到別人腳後應該道歉。"}, {"id": "v55", "cat": "society", "word": "community", "pos": "n.", "zh": "社區；社群", "cefr": "A2", "en": "Neighbors held a weekend clean-up event to make our local ______ safer and cleaner.", "zh_s": "鄰居們舉辦週末打掃活動，讓我們的社區更安全、更乾淨。", "opts": ["guest", "coin", "community", "present"], "ans": 2, "exp_en": "'Community' means a group of people living in the same area or sharing common interests.", "exp_zh": "community 指「社區」，社區居民一起打掃讓環境變好。"}, {"id": "v56", "cat": "society", "word": "suggestion", "pos": "n.", "zh": "建議；提議", "cefr": "A2", "en": "The teacher listened carefully to every student's ______ for the class trip.", "zh_s": "老師仔細聆聽每位同學對班遊的建議。", "opts": ["habit", "chore", "prize", "suggestion"], "ans": 3, "exp_en": "'Suggestion' is an idea or plan put forward for someone to consider.", "exp_zh": "suggestion 意為「建議」，班遊計畫常徵求同學的建議。"}, {"id": "v57", "cat": "society", "word": "respect", "pos": "n./v.", "zh": "尊重；敬重", "cefr": "A2", "en": "We should ______ elders and listen patiently when others share different opinions.", "zh_s": "我們應該尊重長輩，並在他人分享不同意見時耐心聆聽。", "opts": ["respect", "borrow", "hide", "fold"], "ans": 0, "exp_en": "'Respect' means showing care, honor, and consideration for other people's feelings or rights.", "exp_zh": "respect 意為「尊重」，尊重長輩與他人意見是重要素養。"}, {"id": "v58", "cat": "society", "word": "invitation", "pos": "n.", "zh": "邀請；請帖", "cefr": "A2", "en": "Thank you for the warm ______ to your birthday party this Saturday evening.", "zh_s": "謝謝你熱情邀請我參加這週六晚上的生日派對。", "opts": ["lesson", "invitation", "drawer", "season"], "ans": 1, "exp_en": "'Invitation' means a spoken or written request inviting someone to go somewhere or join an event.", "exp_zh": "invitation 意為「邀請」，感謝受邀參加生日派對。"}, {"id": "v59", "cat": "society", "word": "advertise", "pos": "v.", "zh": "做廣告；宣傳", "cefr": "B1", "en": "The bookstore put up a colorful poster to ______ its new English reading club.", "zh_s": "書店張貼了一張色彩繽紛的海報來宣傳新的英文讀書會。", "opts": ["pour", "plant", "advertise", "dig"], "ans": 2, "exp_en": "'Advertise' means making products, events, or services known to the public.", "exp_zh": "advertise 意為「做廣告、宣傳」，貼海報宣傳讀書會。"}, {"id": "v60", "cat": "society", "word": "promise", "pos": "n./v.", "zh": "承諾；答應", "cefr": "A2", "en": "You should always keep your ______ once you tell a friend you will help them.", "zh_s": "一旦答應朋友會幫忙，就應該永遠遵守承諾。", "opts": ["ticket", "bridge", "pocket", "promise"], "ans": 3, "exp_en": "A 'promise' is a commitment to do or not do something; 'keep one's promise' means to fulfill it.", "exp_zh": "keep one's promise 是「守信用、踐行承諾」的常見搭配。"}];
 
     let currentQuestions = [];
     let userAnswers = {};
-    let eliminatedOptions = {}; // { "0-A": true }
     let isSubmitted = false;
-    let isMistakePracticeMode = false;
-    let timerSeconds = 0;
-    let timerPaused = false;
+    let setCounter = 0;
+    let secondsElapsed = 0;
     let timerInterval = null;
-
-    // =========================================================================
-    // 3. STRICT ANSWER BALANCING (5A, 5B, 5C, 5D; ZERO CONSECUTIVE DUPES)
-    // =========================================================================
-    function generateBalancedSlots(count) {
-      const letters = ["A", "B", "C", "D"];
-      const base = [];
-      for (let i = 0; i < count; i++) {
-        base.push(letters[i % 4]);
-      }
-
-      // Shuffle until no two adjacent answers share the same letter
-      for (let attempt = 0; attempt < 800; attempt++) {
-        const arr = [...base];
-        for (let i = arr.length - 1; i > 0; i--) {
-          const j = Math.floor(Math.random() * (i + 1));
-          [arr[i], arr[j]] = [arr[j], arr[i]];
-        }
-        let hasAdjacentDup = false;
-        for (let i = 1; i < arr.length; i++) {
-          if (arr[i] === arr[i - 1]) {
-            hasAdjacentDup = true;
-            break;
-          }
-        }
-        if (!hasAdjacentDup) return arr;
-      }
-
-      // Deterministic guaranteed non-consecutive fallback
-      return base;
-    }
-
-    function buildQuestionWithTargetSlot(rawItem, targetLetter) {
-      const letters = ["A", "B", "C", "D"];
-      const targetPos = letters.indexOf(targetLetter);
-
-      const correctObj =
-        rawItem.options.find(
-          (o) => o.word.trim().toLowerCase() === rawItem.correct.trim().toLowerCase()
-        ) || rawItem.options[0];
-
-      const distractors = rawItem.options.filter(
-        (o) => o.word.trim().toLowerCase() !== correctObj.word.trim().toLowerCase()
-      );
-
-      // Shuffle distractors
-      for (let i = distractors.length - 1; i > 0; i--) {
-        const j = Math.floor(Math.random() * (i + 1));
-        [distractors[i], distractors[j]] = [distractors[j], distractors[i]];
-      }
-
-      const finalOptions = [];
-      let dIdx = 0;
-      for (let i = 0; i < 4; i++) {
-        if (i === targetPos) {
-          finalOptions.push({ ...correctObj, letter: letters[i], isCorrect: true });
-        } else {
-          finalOptions.push({ ...distractors[dIdx++], letter: letters[i], isCorrect: false });
-        }
-      }
-
-      return {
-        id: rawItem.id || "q_" + Math.random().toString(36).slice(2, 9),
-        topic: rawItem.topic || "all",
-        topicLabel: rawItem.topicLabel || "綜合會考字彙",
-        sentence: rawItem.sentence,
-        translation: rawItem.translation,
-        correct: correctObj.word,
-        correctLetter: targetLetter,
-        options: finalOptions,
-        rawOptions: rawItem.options,
-        enExp: rawItem.enExp,
-        zhExp: rawItem.zhExp
-      };
-    }
-
-    // =========================================================================
-    // 4. NON-REPEATING OFFLINE SELECTION + OPTIONAL GEMINI AI GENERATOR
-    // =========================================================================
-    function getSeenIds() {
-      try {
-        return new Set(JSON.parse(localStorage.getItem(SEEN_STORAGE_KEY) || "[]"));
-      } catch {
-        return new Set();
-      }
-    }
-
-    function markIdsAsSeen(ids) {
-      const seen = getSeenIds();
-      ids.forEach((id) => seen.add(id));
-      localStorage.setItem(SEEN_STORAGE_KEY, JSON.stringify(Array.from(seen)));
-    }
-
-    function selectOfflineQuestions(topic, count = 20) {
-      let pool = topic === "all"
-        ? [...VOCAB_BANK]
-        : VOCAB_BANK.filter((item) => item.topic === topic);
-
-      const seen = getSeenIds();
-      let unseen = pool.filter((item) => !seen.has(item.id));
-
-      // If unseen items in this topic are exhausted, reset seen IDs for this pool smoothly
-      if (unseen.length < count) {
-        const remainingSeen = Array.from(seen).filter(
-          (id) => !pool.some((p) => p.id === id)
-        );
-        localStorage.setItem(SEEN_STORAGE_KEY, JSON.stringify(remainingSeen));
-        unseen = [...pool];
-      }
-
-      // Shuffle unseen items
-      for (let i = unseen.length - 1; i > 0; i--) {
-        const j = Math.floor(Math.random() * (i + 1));
-        [unseen[i], unseen[j]] = [unseen[j], unseen[i]];
-      }
-
-      const chosen = unseen.slice(0, count);
-      markIdsAsSeen(chosen.map((c) => c.id));
-      return chosen;
-    }
-
-    async function fetchOptionalAIQuestions(apiKey, topic, count = 20) {
-      const topicNames = {
-        all: "mixed junior high school topics (daily life, school, health, nature, shopping, travel)",
-        daily: "daily life, home, family, chores, and weather",
-        school: "junior high school life, studying, exams, clubs, and everyday technology",
-        health: "health, food, cooking, nature, and environmental protection",
-        travel: "travel, transportation, shopping, festivals, and social manners"
-      };
-
-      const url = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(apiKey)}`;
-
-      const prompt = `Generate ${count} original Taiwan CAP (國中教育會考, CEFR A2-B1) English single-sentence vocabulary multiple-choice questions focusing on ${topicNames[topic] || topicNames.all}.
-Each question must have:
-- sentence: English sentence with ONE blank '_________' and clear context clues.
-- translation: Natural Traditional Chinese translation of the sentence.
-- correct: The exact correct option word.
-- options: 4 options of the SAME part of speech, each with { word, pos, zh }.
-- enExp: Clear English explanation.
-- zhExp: Clear Traditional Chinese explanation.`;
-
-      const response = await fetch(url, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          contents: [{ parts: [{ text: prompt }] }],
-          generationConfig: {
-            responseMimeType: "application/json",
-            responseSchema: {
-              type: "ARRAY",
-              items: {
-                type: "OBJECT",
-                properties: {
-                  sentence: { type: "STRING" },
-                  translation: { type: "STRING" },
-                  correct: { type: "STRING" },
-                  options: {
-                    type: "ARRAY",
-                    items: {
-                      type: "OBJECT",
-                      properties: {
-                        word: { type: "STRING" },
-                        pos: { type: "STRING" },
-                        zh: { type: "STRING" }
-                      },
-                      required: ["word", "pos", "zh"]
-                    }
-                  },
-                  enExp: { type: "STRING" },
-                  zhExp: { type: "STRING" }
-                },
-                required: ["sentence", "translation", "correct", "options", "enExp", "zhExp"]
-              }
-            }
-          }
-        })
-      });
-
-      if (!response.ok) throw new Error("API HTTP " + response.status);
-      const data = await response.json();
-      const rawText = data?.candidates?.[0]?.content?.parts?.[0]?.text;
-      if (!rawText) throw new Error("Empty AI output");
-      const parsed = JSON.parse(rawText);
-      const valid = parsed.filter(
-        (q) =>
-          q.sentence &&
-          q.sentence.includes("___") &&
-          Array.isArray(q.options) &&
-          q.options.length === 4 &&
-          q.correct
-      );
-      if (valid.length < 10) throw new Error("Too few valid AI questions");
-      return valid.slice(0, count);
-    }
-
-    // =========================================================================
-    // 5. QUIZ GENERATION & RENDERING
-    // =========================================================================
-    async function generateNewQuiz(customRawList = null) {
-      const topic = document.getElementById("topicSelect").value;
-      const savedApiKey = (localStorage.getItem(AI_KEY_STORAGE_KEY) || "").trim();
-      const genBtn = document.getElementById("generateBtn");
-      const genBtnText = document.getElementById("generateBtnText");
-      const genIcon = document.getElementById("generateIcon");
-
-      isSubmitted = false;
-      isMistakePracticeMode = Array.isArray(customRawList);
-      userAnswers = {};
-      eliminatedOptions = {};
-
-      document.getElementById("resultSummary").classList.add("hidden");
-      document.getElementById("toastBanner").classList.add("hidden");
-      document.getElementById("submitBar").classList.remove("hidden");
-      document.body.classList.add("print-hide-explanations");
-
-      stopTimer();
-      timerSeconds = 0;
-      timerPaused = false;
-      document.getElementById("timerToggleBtn").textContent = "暫停";
-      updateTimerUI();
-
-      let rawItems = [];
-      let sourceText = "極速離線題庫 (120題精選)";
-
-      if (isMistakePracticeMode) {
-        rawItems = customRawList.slice(0, 20);
-        sourceText = `錯題重練模式 (${rawItems.length}題)`;
-      } else if (savedApiKey) {
-        // Optional AI generation only when user explicitly saved a Gemini API Key
-        genBtn.disabled = true;
-        genBtnText.textContent = "AI 出題中...";
-        genIcon.classList.add("animate-spin");
-        try {
-          rawItems = await fetchOptionalAIQuestions(savedApiKey, topic, 20);
-          if (rawItems.length < 20) {
-            rawItems = rawItems.concat(selectOfflineQuestions(topic, 20 - rawItems.length));
-          }
-          sourceText = "Gemini AI 無限出題模式";
-        } catch (err) {
-          rawItems = selectOfflineQuestions(topic, 20);
-          sourceText = "離線精選題庫 (AI 連線失敗自動切換)";
-          showToast("Gemini API 呼叫未成功，已自動使用內建 120 題精選題庫為您出題！", "amber");
-        } finally {
-          genBtn.disabled = false;
-          genBtnText.textContent = "產生新試卷";
-          genIcon.classList.remove("animate-spin");
-        }
-      } else {
-        // Default 100% instant client-side offline mode
-        rawItems = selectOfflineQuestions(topic, 20);
-        sourceText = "極速離線題庫 (120題精選)";
-      }
-
-      const slots = generateBalancedSlots(rawItems.length);
-      currentQuestions = rawItems.map((item, idx) =>
-        buildQuestionWithTargetSlot(item, slots[idx])
-      );
-
-      // Update badges
-      document.getElementById("engineBadge").textContent = sourceText;
-      const counts = { A: 0, B: 0, C: 0, D: 0 };
-      currentQuestions.forEach((q) => counts[q.correctLetter]++);
-      document.getElementById("balanceBadge").textContent =
-        `選項均分 (${counts.A}A · ${counts.B}B · ${counts.C}C · ${counts.D}D)`;
-
-      updateProgressUI();
-      renderQuestions("all");
-      startTimer();
-    }
-
-    function renderQuestions(filterMode = "all") {
-      const container = document.getElementById("questionsContainer");
-      container.innerHTML = "";
-
-      currentQuestions.forEach((q, idx) => {
-        const chosenLetter = userAnswers[idx] || null;
-        const isCorrect = chosenLetter === q.correctLetter;
-
-        if (filterMode === "wrong" && isSubmitted && isCorrect) {
-          return;
-        }
-
-        let borderStyle = "border-slate-200";
-        if (isSubmitted) {
-          borderStyle = isCorrect
-            ? "border-emerald-400 bg-emerald-50/20"
-            : "border-rose-400 bg-rose-50/20";
-        }
-
-        const blankFill = isSubmitted
-          ? q.correct
-          : chosenLetter
-          ? q.options.find((o) => o.letter === chosenLetter)?.word || "&nbsp;"
-          : "&nbsp;";
-
-        const formattedSentence = q.sentence.replace(
-          /_{3,}/g,
-          `<span class="inline-block border-b-2 border-slate-700 min-w-[96px] text-center font-bold text-indigo-700 px-1.5">${blankFill}</span>`
-        );
-
-        let statusBadge = "";
-        if (isSubmitted) {
-          statusBadge = isCorrect
-            ? `<span class="px-2.5 py-0.5 rounded-full text-xs font-extrabold bg-emerald-100 text-emerald-800">✓ 答對 (${q.correctLetter})</span>`
-            : `<span class="px-2.5 py-0.5 rounded-full text-xs font-extrabold bg-rose-100 text-rose-800">✗ 答錯 · 正解：${q.correctLetter}</span>`;
-        }
-
-        // Options Grid
-        let optionsHtml = `<div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 mt-4">`;
-        q.options.forEach((opt) => {
-          const isChosen = chosenLetter === opt.letter;
-          const isEliminated = !!eliminatedOptions[`${idx}-${opt.letter}`];
-
-          let btnClass =
-            "flex-1 text-left px-3.5 py-2.5 rounded-xl border text-xs sm:text-sm font-medium transition flex items-center justify-between gap-2 ";
-
-          if (!isSubmitted) {
-            btnClass += isChosen
-              ? "border-indigo-600 bg-indigo-50 text-indigo-950 font-bold ring-2 ring-indigo-200"
-              : "border-slate-200 hover:border-indigo-300 hover:bg-slate-50 text-slate-800";
-          } else {
-            if (opt.isCorrect) {
-              btnClass += "border-emerald-500 bg-emerald-100/80 text-emerald-950 font-bold";
-            } else if (isChosen && !opt.isCorrect) {
-              btnClass += "border-rose-500 bg-rose-100/80 text-rose-950 font-bold";
-            } else {
-              btnClass += "border-slate-200 bg-slate-50/70 text-slate-500";
-            }
-          }
-
-          const zhMeaning = isSubmitted
-            ? `<span class="text-[11px] font-normal text-slate-600 shrink-0">(${opt.pos}) ${opt.zh}</span>`
-            : "";
-
-          const elimBtn = !isSubmitted
-            ? `<button type="button" data-elim-q="${idx}" data-elim-l="${opt.letter}" title="劃掉排除此選項"
-                 class="px-2.5 rounded-xl border border-slate-200 text-slate-400 hover:text-rose-600 hover:border-rose-300 text-xs font-bold transition no-print">
-                 ✕
-               </button>`
-            : "";
-
-          optionsHtml += `
-            <div class="flex items-stretch gap-1.5">
-              <button type="button"
-                data-ans-q="${idx}"
-                data-ans-l="${opt.letter}"
-                class="${btnClass} ${isEliminated && !isSubmitted ? "eliminated-text" : ""}"
-                ${isSubmitted ? "disabled" : ""}>
-                <span><strong class="mr-1.5">(${opt.letter})</strong> ${opt.word}</span>
-                ${zhMeaning}
-              </button>
-              ${elimBtn}
-            </div>
-          `;
-        });
-        optionsHtml += `</div>`;
-
-        // Bilingual Explanation Drawer (Revealed After Submission)
-        let explanationHtml = "";
-        if (isSubmitted) {
-          explanationHtml = `
-            <div class="explanation-drawer mt-4 pt-4 border-t border-slate-200 text-xs sm:text-sm space-y-2">
-              <div class="bg-slate-100 rounded-xl p-3">
-                <span class="text-[11px] font-extrabold uppercase text-slate-500 block mb-0.5">句子中譯 Sentence Translation</span>
-                <p class="text-slate-800 font-medium">${q.translation}</p>
-              </div>
-              <div class="bg-indigo-50/80 rounded-xl p-3 border border-indigo-100 space-y-1.5">
-                <span class="text-[11px] font-extrabold uppercase text-indigo-700 block">雙語詳解 Bilingual Explanation</span>
-                <p class="text-slate-800"><strong>[中文解析]</strong> ${q.zhExp}</p>
-                <p class="text-slate-600 text-xs leading-relaxed"><strong>[English]</strong> ${q.enExp}</p>
-              </div>
-            </div>
-          `;
-        }
-
-        const card = document.createElement("article");
-        card.className = `question-card bg-white rounded-2xl border ${borderStyle} p-4 sm:p-5 shadow-2xs transition`;
-        card.innerHTML = `
-          <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
-            <div class="flex items-center gap-2">
-              <span class="text-xs font-extrabold text-indigo-700 bg-indigo-50 px-2.5 py-0.5 rounded-lg">第 ${idx + 1} 題 · Q${idx + 1}</span>
-              <span class="text-[11px] font-semibold text-slate-500 bg-slate-100 px-2 py-0.5 rounded-md no-print">${q.topicLabel}</span>
-            </div>
-            ${statusBadge}
-          </div>
-          <p class="text-sm sm:text-base font-semibold text-slate-900 leading-relaxed">${formattedSentence}</p>
-          ${optionsHtml}
-          ${explanationHtml}
-        `;
-        container.appendChild(card);
-      });
-
-      // Attach option & elimination handlers
-      if (!isSubmitted) {
-        container.querySelectorAll("button[data-ans-q]").forEach((btn) => {
-          btn.addEventListener("click", () => {
-            const qIdx = parseInt(btn.getAttribute("data-ans-q"), 10);
-            const letter = btn.getAttribute("data-ans-l");
-            delete eliminatedOptions[`${qIdx}-${letter}`];
-            userAnswers[qIdx] = letter;
-            updateProgressUI();
-            renderQuestions("all");
-          });
-        });
-
-        container.querySelectorAll("button[data-elim-q]").forEach((btn) => {
-          btn.addEventListener("click", () => {
-            const qIdx = parseInt(btn.getAttribute("data-elim-q"), 10);
-            const letter = btn.getAttribute("data-elim-l");
-            const key = `${qIdx}-${letter}`;
-            eliminatedOptions[key] = !eliminatedOptions[key];
-            if (eliminatedOptions[key] && userAnswers[qIdx] === letter) {
-              delete userAnswers[qIdx];
-              updateProgressUI();
-            }
-            renderQuestions("all");
-          });
-        });
-      }
-    }
-
-    // =========================================================================
-    // 6. GRADING, CAP SCORE BANDS & MISTAKE NOTEBOOK
-    // =========================================================================
-    function submitQuiz() {
-      const total = currentQuestions.length;
-      const answered = Object.keys(userAnswers).length;
-
-      if (answered < total) {
-        showToast(
-          `您目前完成了 ${answered} / ${total} 題，請先完成所有題目再交卷！(Please answer all ${total} questions first.)`,
-          "amber"
-        );
-        for (let i = 0; i < total; i++) {
-          if (!userAnswers[i]) {
-            const cards = document.querySelectorAll(".question-card");
-            if (cards[i]) cards[i].scrollIntoView({ behavior: "smooth", block: "center" });
-            break;
-          }
-        }
-        return;
-      }
-
-      isSubmitted = true;
-      stopTimer();
-      document.getElementById("toastBanner").classList.add("hidden");
-      document.body.classList.remove("print-hide-explanations");
-
-      let correctCount = 0;
-      const counts = { A: 0, B: 0, C: 0, D: 0 };
-      const missedItems = [];
-
-      currentQuestions.forEach((q, idx) => {
-        counts[q.correctLetter]++;
-        if (userAnswers[idx] === q.correctLetter) {
-          correctCount++;
-        } else {
-          missedItems.push({
-            id: q.id,
-            topic: q.topic,
-            topicLabel: q.topicLabel,
-            sentence: q.sentence,
-            translation: q.translation,
-            correct: q.correct,
-            options: q.rawOptions,
-            enExp: q.enExp,
-            zhExp: q.zhExp
-          });
-        }
-      });
-
-      saveMistakes(missedItems);
-
-      // CAP Proficiency Level Calculation
-      const ratio = correctCount / total;
-      let bandLabel = "待加強 C";
-      let bandClass = "bg-rose-100 text-rose-800 border-rose-300";
-      let feedback = "別氣餒！請仔細閱讀下方每題的句子中譯與雙語詳解，並使用「錯題本」反覆練習。";
-
-      if (ratio >= 0.95) {
-        bandLabel = "精熟 A++";
-        bandClass = "bg-emerald-100 text-emerald-800 border-emerald-300";
-        feedback = "太厲害了！你的會考單字實力達到頂尖 A++ 水準，請繼續保持！";
-      } else if (ratio >= 0.90) {
-        bandLabel = "精熟 A+";
-        bandClass = "bg-emerald-100 text-emerald-800 border-emerald-300";
-        feedback = "表現非常優異！距離 A++ 只差一步，檢視錯題細節就能滿分！";
-      } else if (ratio >= 0.80) {
-        bandLabel = "精熟 A";
-        bandClass = "bg-teal-100 text-teal-800 border-teal-300";
-        feedback = "恭喜達到「精熟 A」等級！將答錯的單字納入錯題重練，會考一定能拿高分。";
-      } else if (ratio >= 0.65) {
-        bandLabel = "基礎 B++";
-        bandClass = "bg-sky-100 text-sky-800 border-sky-300";
-        feedback = "基礎很穩固！距離「精熟 A」非常接近，多留意詞性與上下文線索。";
-      } else if (ratio >= 0.50) {
-        bandLabel = "基礎 B+";
-        bandClass = "bg-amber-100 text-amber-800 border-amber-300";
-        feedback = "表現不錯！建議把不熟的單字搭配中文例句朗讀幾遍，加深記憶。";
-      } else if (ratio >= 0.35) {
-        bandLabel = "基礎 B";
-        bandClass = "bg-amber-100 text-amber-800 border-amber-300";
-        feedback = "已掌握基本字彙，每天持續練習一回 20 題測驗，成績會穩定提升！";
-      }
-
-      document.getElementById("scoreValue").textContent = correctCount;
-      document.getElementById("scoreTotal").textContent = total;
-      const badgeEl = document.getElementById("capBandBadge");
-      badgeEl.textContent = bandLabel;
-      badgeEl.className = `px-3.5 py-1 rounded-xl text-sm font-extrabold border ${bandClass}`;
-      document.getElementById("scoreFeedback").textContent = feedback;
-      document.getElementById("statAccuracy").textContent = `${Math.round(ratio * 100)}%`;
-      document.getElementById("statTime").textContent = formatTime(timerSeconds);
-      document.getElementById("statDist").textContent = `${counts.A}A·${counts.B}B·${counts.C}C·${counts.D}D`;
-      document.getElementById("statMissed").textContent = missedItems.length;
-
-      document.getElementById("resultSummary").classList.remove("hidden");
-      document.getElementById("submitBar").classList.add("hidden");
-
-      renderQuestions("all");
-      document.getElementById("resultSummary").scrollIntoView({ behavior: "smooth", block: "start" });
-    }
+    let mistakes = loadMistakes();
 
     function loadMistakes() {
       try {
-        return JSON.parse(localStorage.getItem(MISTAKES_STORAGE_KEY) || "[]");
-      } catch {
+        const raw = localStorage.getItem("cap_vocab_mistakes_v1");
+        return raw ? JSON.parse(raw) : [];
+      } catch (e) {
         return [];
       }
     }
 
-    function saveMistakes(newItems) {
-      if (!newItems.length) return;
-      const existing = loadMistakes();
-      const map = new Map();
-      existing.forEach((m) => map.set(m.sentence, m));
-      newItems.forEach((m) => map.set(m.sentence, m));
-      localStorage.setItem(MISTAKES_STORAGE_KEY, JSON.stringify(Array.from(map.values()).slice(-80)));
+    function saveMistakes() {
+      try {
+        localStorage.setItem("cap_vocab_mistakes_v1", JSON.stringify(mistakes));
+      } catch (e) {}
       updateMistakeBadge();
     }
 
     function updateMistakeBadge() {
-      document.getElementById("mistakeCountBadge").textContent = loadMistakes().length;
-    }
-
-    function renderMistakeNotebook() {
-      const listEl = document.getElementById("mistakeCardsList");
-      const mistakes = loadMistakes();
-
-      if (!mistakes.length) {
-        listEl.innerHTML = `
-          <div class="bg-white rounded-2xl border border-slate-200 p-10 text-center text-slate-500 text-sm">
-            目前錯題本是空的！繼續保持全對的好表現 🎉
-          </div>
-        `;
-        return;
-      }
-
-      listEl.innerHTML = mistakes
-        .slice()
-        .reverse()
-        .map(
-          (m, idx) => `
-          <article class="bg-white rounded-2xl border border-slate-200 p-5 shadow-2xs space-y-2.5">
-            <div class="flex items-center justify-between">
-              <span class="text-xs font-extrabold text-rose-700 bg-rose-50 px-2.5 py-0.5 rounded-lg">
-                核心單字：${m.correct}
-              </span>
-              <span class="text-xs text-slate-400">#${mistakes.length - idx} · ${m.topicLabel || "會考核心"}</span>
-            </div>
-            <p class="text-sm sm:text-base font-semibold text-slate-900">
-              ${m.sentence.replace(/_{3,}/g, `<span class="text-indigo-700 underline font-bold">${m.correct}</span>`)}
-            </p>
-            <p class="text-xs sm:text-sm text-slate-600">${m.translation}</p>
-            <div class="bg-slate-50 rounded-xl p-3 border border-slate-100 text-xs space-y-1">
-              <p class="text-slate-800"><strong>[中文解析]</strong> ${m.zhExp}</p>
-              <p class="text-slate-600"><strong>[English]</strong> ${m.enExp}</p>
-            </div>
-          </article>
-        `
-        )
-        .join("");
-    }
-
-    // =========================================================================
-    // 7. TAB SWITCHING, KEYBOARD SHORTCUTS, TIMER & HELPERS
-    // =========================================================================
-    function switchTab(tabName) {
-      const quizView = document.getElementById("quizView");
-      const mistakesView = document.getElementById("mistakesView");
-      const tabQuizBtn = document.getElementById("tabQuizBtn");
-      const tabMistakesBtn = document.getElementById("tabMistakesBtn");
-
-      if (tabName === "quiz") {
-        quizView.classList.remove("hidden");
-        mistakesView.classList.add("hidden");
-        tabQuizBtn.className = "px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold bg-indigo-600 text-white shadow-xs transition";
-        tabMistakesBtn.className = "px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold bg-white text-slate-700 border border-slate-200 hover:bg-slate-50 transition flex items-center gap-1.5";
-      } else {
-        quizView.classList.add("hidden");
-        mistakesView.classList.remove("hidden");
-        tabMistakesBtn.className = "px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold bg-indigo-600 text-white shadow-xs transition flex items-center gap-1.5";
-        tabQuizBtn.className = "px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold bg-white text-slate-700 border border-slate-200 hover:bg-slate-50 transition";
-        renderMistakeNotebook();
-      }
-    }
-
-    function updateProgressUI() {
-      const total = currentQuestions.length || 20;
-      const answered = Object.keys(userAnswers).length;
-      document.getElementById("progressText").textContent = `${answered} / ${total}`;
-      document.getElementById("progressBar").style.width = `${(answered / total) * 100}%`;
-    }
-
-    function formatTime(sec) {
-      const m = String(Math.floor(sec / 60)).padStart(2, "0");
-      const s = String(sec % 60).padStart(2, "0");
-      return `${m}:${s}`;
-    }
-
-    function updateTimerUI() {
-      document.getElementById("timerText").textContent = formatTime(timerSeconds);
+      const el = document.getElementById("mistakeCount");
+      if (el) el.textContent = String(mistakes.length);
     }
 
     function startTimer() {
-      stopTimer();
+      if (timerInterval) clearInterval(timerInterval);
+      secondsElapsed = 0;
+      updateTimerLabel();
       timerInterval = setInterval(() => {
-        if (!timerPaused) {
-          timerSeconds++;
-          updateTimerUI();
+        if (!isSubmitted) {
+          secondsElapsed++;
+          updateTimerLabel();
         }
       }, 1000);
     }
 
-    function stopTimer() {
-      if (timerInterval) {
-        clearInterval(timerInterval);
-        timerInterval = null;
+    function updateTimerLabel() {
+      const m = String(Math.floor(secondsElapsed / 60)).padStart(2, "0");
+      const s = String(secondsElapsed % 60).padStart(2, "0");
+      const el = document.getElementById("timerBadge");
+      if (el) el.textContent = `⏱ ${m}:${s}`;
+    }
+
+    function shuffleArray(arr) {
+      const copy = arr.slice();
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
       }
+      return copy;
     }
 
-    function updateAiStatusDot() {
-      const hasKey = !!(localStorage.getItem(AI_KEY_STORAGE_KEY) || "").trim();
-      const dot = document.getElementById("aiStatusDot");
-      dot.className = hasKey
-        ? "w-2 h-2 rounded-full bg-emerald-500"
-        : "w-2 h-2 rounded-full bg-slate-400";
+    function buildBalancedAnswerSlots(total = 20) {
+      const perLetter = Math.floor(total / 4);
+      const pool = [];
+      for (let slot = 0; slot < 4; slot++) {
+        for (let k = 0; k < perLetter; k++) pool.push(slot);
+      }
+      for (let attempt = 0; attempt < 300; attempt++) {
+        const cand = shuffleArray(pool);
+        let ok = true;
+        for (let i = 1; i < cand.length; i++) {
+          if (cand[i] === cand[i - 1]) {
+            ok = false;
+            break;
+          }
+        }
+        if (ok) return cand;
+      }
+      const fallback = [];
+      const counts = [perLetter, perLetter, perLetter, perLetter];
+      let prev = -1;
+      for (let i = 0; i < total; i++) {
+        for (let s = 0; s < 4; s++) {
+          if (counts[s] > 0 && s !== prev) {
+            fallback.push(s);
+            counts[s]--;
+            prev = s;
+            break;
+          }
+        }
+      }
+      return fallback;
     }
 
-    function showToast(msg, tone = "amber") {
-      const banner = document.getElementById("toastBanner");
-      banner.className =
-        tone === "amber"
-          ? "px-4 py-3 rounded-xl text-xs sm:text-sm font-semibold border bg-amber-50 border-amber-300 text-amber-900 flex items-center justify-between no-print"
-          : "px-4 py-3 rounded-xl text-xs sm:text-sm font-semibold border bg-indigo-50 border-indigo-300 text-indigo-900 flex items-center justify-between no-print";
-      banner.innerHTML = `<span>${msg}</span><button type="button" class="font-bold ml-4 text-base" onclick="this.parentElement.classList.add('hidden')">&times;</button>`;
-      banner.classList.remove("hidden");
+    function pickTwentyItems(topic) {
+      let pool = topic === "all"
+        ? VOCAB_BANK.slice()
+        : VOCAB_BANK.filter(item => item.cat === topic);
+
+      if (pool.length < 20) {
+        const others = VOCAB_BANK.filter(item => !pool.some(p => p.id === item.id));
+        pool = pool.concat(shuffleArray(others));
+      }
+
+      const selected = [];
+      while (selected.length < 20) {
+        const batch = shuffleArray(pool);
+        for (const item of batch) {
+          if (selected.length < 20 && !selected.some(s => s.id === item.id)) {
+            selected.push(item);
+          }
+        }
+        if (pool.length <= 20 - selected.length) {
+          for (const item of batch) {
+            if (selected.length < 20) selected.push(item);
+          }
+        }
+      }
+      return selected;
     }
 
-    // Keyboard shortcuts (1-4 or A-D answers the first unanswered question)
-    document.addEventListener("keydown", (e) => {
+    function placeCorrectInSlot(item, targetSlot) {
+      const correctWord = item.opts[item.ans];
+      const distractors = item.opts.filter((_, idx) => idx !== item.ans);
+      const shuffledDistractors = shuffleArray(distractors);
+      const finalOpts = new Array(4);
+      finalOpts[targetSlot] = correctWord;
+      let dIdx = 0;
+      for (let i = 0; i < 4; i++) {
+        if (i !== targetSlot) {
+          finalOpts[i] = shuffledDistractors[dIdx++];
+        }
+      }
+      return {
+        ...item,
+        opts: finalOpts,
+        ans: targetSlot
+      };
+    }
+
+    function generateNewQuiz() {
+      setCounter++;
+      isSubmitted = false;
+      userAnswers = {};
+      const topic = document.getElementById("topicSelect").value;
+      const rawItems = pickTwentyItems(topic);
+      const slots = buildBalancedAnswerSlots(20);
+
+      currentQuestions = rawItems.map((item, idx) => placeCorrectInSlot(item, slots[idx]));
+
+      document.getElementById("scoreBanner").classList.remove("show");
+      document.getElementById("submitBtn").disabled = false;
+      document.getElementById("setInfoText").textContent = `試卷編號 #${setCounter} · 5A/5B/5C/5D 平衡配置`;
+      startTimer();
+      renderQuestions();
+      updateProgress();
+    }
+
+    function renderQuestions() {
+      const container = document.getElementById("questionsContainer");
+      const letters = ["A", "B", "C", "D"];
+
+      container.innerHTML = currentQuestions.map((q, idx) => {
+        const chosen = userAnswers[idx];
+        const optsHtml = q.opts.map((optText, oIdx) => {
+          let cls = "opt-btn";
+          if (!isSubmitted && chosen === oIdx) {
+            cls += " selected";
+          } else if (isSubmitted) {
+            if (oIdx === q.ans) cls += " correct-ans";
+            else if (chosen === oIdx && oIdx !== q.ans) cls += " wrong-ans";
+          }
+          const disabledAttr = isSubmitted ? "disabled" : "";
+          return `
+            <button type="button" class="${cls}" ${disabledAttr} onclick="selectOption(${idx}, ${oIdx})">
+              <span class="opt-letter">${letters[oIdx]}</span>
+              <span>${escapeHtml(optText)}</span>
+            </button>
+          `;
+        }).join("");
+
+        let expHtml = "";
+        if (isSubmitted) {
+          const isRight = chosen === q.ans;
+          const statusLabel = isRight
+            ? `<span style="color:var(--ok-text);font-weight:800;">✓ 答對 (Correct: ${letters[q.ans]})</span>`
+            : `<span style="color:var(--bad-text);font-weight:800;">✕ 答錯（你的作答：${chosen !== undefined ? letters[chosen] : "未作答"}｜正解：${letters[q.ans]}）</span>`;
+
+          expHtml = `
+            <div class="exp-box">
+              <div class="exp-line">${statusLabel}</div>
+              <div class="exp-line">
+                <span class="vocab-pill">${escapeHtml(q.word)} (${escapeHtml(q.pos)})</span>
+                <strong>${escapeHtml(q.zh)}</strong>
+              </div>
+              <div class="exp-line"><strong>中文句意：</strong>${escapeHtml(q.zh_s)}</div>
+              <div class="exp-line"><strong>中文解析：</strong>${escapeHtml(q.exp_zh)}</div>
+              <div class="exp-line"><strong>English Explanation:</strong> ${escapeHtml(q.exp_en)}</div>
+            </div>
+          `;
+        }
+
+        return `
+          <article class="q-card" id="qCard_${idx}">
+            <div class="q-head">
+              <span class="q-num">第 ${idx + 1} 題 / Question ${idx + 1}</span>
+              <span class="q-cefr">CEFR ${escapeHtml(q.cefr)}</span>
+            </div>
+            <p class="q-stem">${escapeHtml(q.en)}</p>
+            <div class="opts-grid">${optsHtml}</div>
+            ${expHtml}
+          </article>
+        `;
+      }).join("");
+    }
+
+    function selectOption(qIdx, oIdx) {
       if (isSubmitted) return;
-      if (document.activeElement && ["INPUT", "SELECT", "TEXTAREA"].includes(document.activeElement.tagName)) return;
-      if (!document.getElementById("aiModal").classList.contains("hidden")) return;
+      userAnswers[qIdx] = oIdx;
+      renderQuestions();
+      updateProgress();
+    }
 
-      const keyMap = { "1": "A", "2": "B", "3": "C", "4": "D", "a": "A", "b": "B", "c": "C", "d": "D" };
-      const letter = keyMap[e.key.toLowerCase()];
-      if (!letter) return;
+    function clearSelections() {
+      if (isSubmitted) return;
+      userAnswers = {};
+      renderQuestions();
+      updateProgress();
+    }
 
-      const nextIdx = currentQuestions.findIndex((_, idx) => !userAnswers[idx]);
-      if (nextIdx !== -1) {
-        userAnswers[nextIdx] = letter;
-        delete eliminatedOptions[`${nextIdx}-${letter}`];
-        updateProgressUI();
-        renderQuestions("all");
-      }
-    });
+    function updateProgress() {
+      const answeredCount = Object.keys(userAnswers).length;
+      const pct = Math.round((answeredCount / 20) * 100);
+      document.getElementById("progressFill").style.width = `${pct}%`;
+      document.getElementById("progressText").textContent = `已作答：${answeredCount} / 20 題 (${pct}%)`;
+    }
 
-    // =========================================================================
-    // 8. EVENT LISTENERS & INSTANT BOOT
-    // =========================================================================
-    document.getElementById("generateBtn").addEventListener("click", () => generateNewQuiz());
-    document.getElementById("nextTestBtn").addEventListener("click", () => generateNewQuiz());
-    document.getElementById("submitBtn").addEventListener("click", submitQuiz);
-    document.getElementById("printBtn").addEventListener("click", () => window.print());
+    function submitQuiz() {
+      if (isSubmitted) return;
+      isSubmitted = true;
+      document.getElementById("submitBtn").disabled = true;
 
-    document.getElementById("timerToggleBtn").addEventListener("click", (e) => {
-      timerPaused = !timerPaused;
-      e.target.textContent = timerPaused ? "繼續" : "暫停";
-    });
+      let correctCount = 0;
+      const newMistakes = [];
 
-    document.getElementById("tabQuizBtn").addEventListener("click", () => switchTab("quiz"));
-    document.getElementById("tabMistakesBtn").addEventListener("click", () => switchTab("mistakes"));
+      currentQuestions.forEach((q, idx) => {
+        if (userAnswers[idx] === q.ans) {
+          correctCount++;
+        } else {
+          newMistakes.push({
+            id: q.id,
+            word: q.word,
+            pos: q.pos,
+            zh: q.zh,
+            en: q.en,
+            zh_s: q.zh_s,
+            ansText: q.opts[q.ans],
+            exp_zh: q.exp_zh,
+            exp_en: q.exp_en
+          });
+        }
+      });
 
-    document.getElementById("filterAllBtn").addEventListener("click", () => {
-      document.getElementById("filterAllBtn").className = "px-3.5 py-1.5 rounded-lg text-xs font-bold bg-indigo-600 text-white";
-      document.getElementById("filterWrongBtn").className = "px-3.5 py-1.5 rounded-lg text-xs font-bold bg-rose-50 text-rose-700 border border-rose-200 hover:bg-rose-100";
-      renderQuestions("all");
-    });
+      newMistakes.forEach(m => {
+        if (!mistakes.some(existing => existing.id === m.id)) {
+          mistakes.unshift(m);
+        }
+      });
+      saveMistakes();
 
-    document.getElementById("filterWrongBtn").addEventListener("click", () => {
-      document.getElementById("filterWrongBtn").className = "px-3.5 py-1.5 rounded-lg text-xs font-bold bg-rose-600 text-white";
-      document.getElementById("filterAllBtn").className = "px-3.5 py-1.5 rounded-lg text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200";
-      renderQuestions("wrong");
-    });
+      const accuracy = Math.round((correctCount / 20) * 100);
+      let gradeText = "基礎級 C";
+      if (correctCount >= 17) gradeText = "精熟級 A++";
+      else if (correctCount >= 14) gradeText = "精熟級 A";
+      else if (correctCount >= 10) gradeText = "基礎級 B";
 
-    document.getElementById("practiceMistakesBtn").addEventListener("click", () => {
-      const mistakes = loadMistakes();
+      document.getElementById("statScore").textContent = `${correctCount} / 20`;
+      document.getElementById("statAccuracy").textContent = `${accuracy}%`;
+      document.getElementById("statGrade").textContent = gradeText;
+      document.getElementById("scoreSummary").textContent =
+        `本次作答耗時 ${document.getElementById("timerBadge").textContent.replace("⏱ ", "")}，錯題已自動加入「錯題本」方便複習。`;
+      document.getElementById("scoreBanner").classList.add("show");
+
+      renderQuestions();
+      renderNotebook();
+      document.getElementById("scoreBanner").scrollIntoView({ behavior: "smooth", block: "nearest" });
+    }
+
+    function renderNotebook() {
+      const listEl = document.getElementById("notebookList");
       if (!mistakes.length) {
-        showToast("目前錯題本裡沒有題目可以重練喔！", "amber");
-        switchTab("quiz");
+        listEl.innerHTML = `<p style="color:var(--muted);font-size:14px;">目前沒有錯題紀錄。完成測驗後若答錯題目，系統會自動收錄在這裡。</p>`;
         return;
       }
-      switchTab("quiz");
-      generateNewQuiz(mistakes);
-    });
+      listEl.innerHTML = mistakes.map((m, i) => `
+        <div class="q-card" style="margin-bottom:12px;">
+          <div class="q-head">
+            <span class="q-num">#${i + 1} · ${escapeHtml(m.word)} (${escapeHtml(m.pos)}) — ${escapeHtml(m.zh)}</span>
+            <button type="button" class="btn-secondary" style="padding:4px 10px;font-size:12px;" onclick="removeMistake('${escapeHtml(m.id)}')">移除</button>
+          </div>
+          <p class="q-stem" style="margin-bottom:6px;">${escapeHtml(m.en)}</p>
+          <div class="exp-line" style="font-size:14px;"><strong>正解：</strong>${escapeHtml(m.ansText)} ｜ <strong>中文句意：</strong>${escapeHtml(m.zh_s)}</div>
+          <div class="exp-line" style="font-size:14px;"><strong>中文解析：</strong>${escapeHtml(m.exp_zh)}</div>
+          <div class="exp-line" style="font-size:14px;"><strong>English Explanation:</strong> ${escapeHtml(m.exp_en)}</div>
+        </div>
+      `).join("");
+    }
 
-    document.getElementById("clearMistakesBtn").addEventListener("click", () => {
-      localStorage.removeItem(MISTAKES_STORAGE_KEY);
+    function removeMistake(id) {
+      mistakes = mistakes.filter(item => item.id !== id);
+      saveMistakes();
+      renderNotebook();
+    }
+
+    function clearNotebook() {
+      mistakes = [];
+      saveMistakes();
+      renderNotebook();
+    }
+
+    function switchView(mode) {
+      const isQuiz = mode === "quiz";
+      document.getElementById("quizSection").style.display = isQuiz ? "block" : "none";
+      document.getElementById("scoreBanner").style.display = (isQuiz && isSubmitted) ? "block" : "none";
+      document.getElementById("notebookSection").classList.toggle("show", !isQuiz);
+      document.getElementById("quizModeBtn").classList.toggle("active", isQuiz);
+      document.getElementById("notebookModeBtn").classList.toggle("active", !isQuiz);
+      if (!isQuiz) renderNotebook();
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+
+    document.addEventListener("DOMContentLoaded", () => {
       updateMistakeBadge();
-      renderMistakeNotebook();
-    });
-
-    // Optional AI Modal Controls
-    document.getElementById("openAiModalBtn").addEventListener("click", () => {
-      document.getElementById("aiKeyInput").value = localStorage.getItem(AI_KEY_STORAGE_KEY) || "";
-      document.getElementById("aiModal").classList.remove("hidden");
-    });
-    document.getElementById("closeAiModalBtn").addEventListener("click", () =>
-      document.getElementById("aiModal").classList.add("hidden")
-    );
-    document.getElementById("cancelAiModalBtn").addEventListener("click", () =>
-      document.getElementById("aiModal").classList.add("hidden")
-    );
-    document.getElementById("saveAiKeyBtn").addEventListener("click", () => {
-      const val = document.getElementById("aiKeyInput").value.trim();
-      if (val) {
-        localStorage.setItem(AI_KEY_STORAGE_KEY, val);
-      } else {
-        localStorage.removeItem(AI_KEY_STORAGE_KEY);
-      }
-      updateAiStatusDot();
-      document.getElementById("aiModal").classList.add("hidden");
-      showToast(val ? "已儲存 Gemini API Key，下次點擊「產生新試卷」將使用 AI 生成全新題目。" : "已切換回極速離線題庫模式。", "indigo");
-    });
-    document.getElementById("removeAiKeyBtn").addEventListener("click", () => {
-      localStorage.removeItem(AI_KEY_STORAGE_KEY);
-      document.getElementById("aiKeyInput").value = "";
-      updateAiStatusDot();
-      document.getElementById("aiModal").classList.add("hidden");
-      showToast("已清除 API Key，目前使用內建 120 題離線題庫。", "indigo");
-    });
-
-    // Boot immediately on DOMContentLoaded with zero external network blocking
-    window.addEventListener("DOMContentLoaded", () => {
-      updateMistakeBadge();
-      updateAiStatusDot();
       generateNewQuiz();
     });
   </script>
